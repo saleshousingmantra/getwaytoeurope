@@ -37,3 +37,8 @@ After any change to CSS or JS, bump `VER` in `scripts/content.py` and rebuild, s
 
 ## Off-site tasks (these move rankings)
 Google Business Profile with the website link; listings on 99acres, Housing, Magicbricks, Square Yards; a link from the developer's website; YouTube and social profiles linking here. A new domain usually takes 4 to 8 weeks to climb.
+
+## 2026-11-27 upgrade
+`scripts/retrofit.py` (run last by `build_all.sh`) applies the Ceratec-era upgrades after every build: keywords/geo meta, About, Privacy and Cookie pages, footer links and form consent line, `<noscript>` form fallback, hero reveal removal, accessibility fixes (landmarks, labels, contrast, table headers), honest sitemap `lastmod` (`scripts/lastmod.json`), `llms.txt`, one-year caching and security headers in `.htaccess`. Run `python3 scripts/audit_seo.py . https://getwaytoeurope.com` and `python3 scripts/audit_deep.py .` (both must pass).
+
+TODO for the client: confirm the map pin (latitude/longitude) so `geo.position`, `ICBM` and GeoCoordinates can be added (set `lat`/`lon` in `scripts/retrofit.json`); have the policy pages reviewed by a lawyer; add the operator's registered name and contact details to the policies.
