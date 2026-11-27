@@ -34,13 +34,13 @@ How to read it: each row is something the two live sites do well. "Match" means 
 | Organization / RealEstateAgent, WebSite, WebPage, Apartment complex, BreadcrumbList, FAQPage, ImageObject, ItemList | Match |
 | FAQ schema equals the visible FAQ word for word | Match (checked by script) |
 | Guides: BlogPosting + BreadcrumbList | Match |
-| Offers and prices in schema | Needs you (no prices yet) |
+| Offers and prices in schema | Match (price ranges for 2 and 3 BHK, matching the page) |
 | RERA identifier and map coordinates in schema | Needs you |
 
 ## 4. Trust and conversion
 | Check | United Athila | Serenia | Gateway to Europe | Result |
 |---|---|---|---|---|
-| Price shown on home | Yes | Yes | No ("on request") | Needs you |
+| Price shown on home | Yes | Yes | Yes (from ₹61 Lakh, all-inclusive) | Match |
 | RERA number in hero, developer card and footer | Yes | Yes | No (placeholder text) | Needs you |
 | RERA QR code | Yes | Yes | No | Needs you |
 | Street address and pincode | Yes | Yes | Area only | Needs you |
@@ -75,11 +75,11 @@ How to read it: each row is something the two live sites do well. "Match" means 
 ## 7. Still open (cannot be matched from here)
 | Item | Who |
 |---|---|
-| RERA number, prices, address and pincode, possession date | You or the developer |
+| RERA number, address and pincode, possession date | You or the developer |
 | Hosting: add gatewaytoeurope.com in Hostinger, deploy, confirm DNS and SSL | You (domain) and me (deploy) |
 | Search Console Domain property, sitemap submission, request indexing | You |
 | Google Business Profile, developer-site link, portal listings, YouTube and social profiles | You |
 | Permission to use the brochure renders publicly | Developer |
 | Size mismatches in the brochure (1,098 vs 1,099 sq ft; 715 vs 714 sq ft) | Developer |
 
-**Score:** 40 of the 46 checks match or beat United Athila and Serenia. 6 more need your input, and the 6 items in section 7 are outside what I can do from here.
+**Score:** 42 of the 46 checks match or beat United Athila and Serenia. 4 more need your input, and the 6 items in section 7 are outside what I can do from here.

@@ -7,15 +7,17 @@ NAME = "Gateway to Europe"
 BRAND = "Gateway to Europe Charholi"
 SHORT = "Gateway to Europe, Charholi"
 DEV = "Jhamtani Group"
-VER = "20261127l"
+VER = "20261127n"
 TODAY = "2026-11-27"
 MAPQ = "Pathare+Chowk,+Charholi,+Pune"
 MAPLINK = "https://www.google.com/maps/search/?api=1&query=Pathare+Chowk+Charholi+Pune"
 
 CONFIGS = [
-    {"type": "2 BHK", "range": "566–715 sq ft", "sizes": ["566", "715"], "sub": "Carpet 566–715 sq ft"},
-    {"type": "3 BHK", "range": "892–1,098 sq ft", "sizes": ["892", "1,003", "1,098"], "sub": "Carpet 892–1,098 sq ft"},
+    {"type": "2 BHK", "range": "566–715 sq ft", "sizes": ["566", "715"], "sub": "Carpet 566–715 sq ft", "from": "₹61 Lakh", "low": 6100000, "high": 7600000},
+    {"type": "3 BHK", "range": "892–1,098 sq ft", "sizes": ["892", "1,003", "1,098"], "sub": "Carpet 892–1,098 sq ft", "from": "₹95 Lakh", "low": 9500000, "high": 11700000},
 ]
+# All-inclusive prices per size, from the developer's brochure (terms and conditions apply; subject to change)
+PRICES = [("2 BHK", "566", "₹61 Lakh"), ("2 BHK", "715", "₹76 Lakh"), ("3 BHK", "892", "₹95 Lakh"), ("3 BHK", "1,003", "₹1.07 Cr"), ("3 BHK", "1,098", "₹1.17 Cr")]
 
 FAQ = [
     ("Where is Gateway to Europe located?",
@@ -32,7 +34,7 @@ FAQ = [
      "More than 50 lifestyle amenities, including a swimming pool, a clubhouse with over 15,000 sq ft of enclosed amenities, a mini theatre, sports courts, a pet park, a children's play area and a senior zone.",
      "/blog/gateway-to-europe/gateway-to-europe-amenities/", "See every amenity."),
     ("What is the price of a 2 BHK or 3 BHK at Gateway to Europe?",
-     "Prices and launch offers change with availability, so the current cost sheet is shared on enquiry. Use the enquiry form or the Call and WhatsApp buttons to get it.",
+     "All-inclusive prices start at ₹61 lakh for the 566 sq ft 2 BHK and ₹95 lakh for the 892 sq ft 3 BHK, and go up to ₹1.17 crore for the 1,098 sq ft 3 BHK. Terms and conditions apply and prices are subject to change, so ask for the current cost sheet and launch offers using the enquiry form or the Call and WhatsApp buttons.",
      "/blog/gateway-to-europe/gateway-to-europe-price-list/", "How the price list works."),
     ("Is Gateway to Europe RERA registered?",
      "The project's RERA registration number will be published on this site as soon as the developer confirms it. Before booking any home, verify the registration on the MahaRERA website.",
@@ -114,21 +116,22 @@ CTA = '<p class="soft-cta">Want the current cost sheet and brochure for Gateway 
 # ---------------------------------------------------------------- project pages
 g("gateway-to-europe-price-list", "project",
   "Gateway to Europe Price List, Charholi Pune",
-  "Gateway to Europe price list in Charholi, Pune: 2 BHK of 566 and 715 sq ft and 3 BHK of 892 to 1,098 sq ft, and how to get the current cost sheet.",
-  ["Homes: 2 BHK (566 and 715 sq ft) and 3 BHK (892, 1,003 and 1,098 sq ft) carpet area.",
-   "Current prices and launch offers are shared on enquiry, not printed on the site.",
-   "Ask for an all-inclusive figure, so you can compare it with other projects."],
+  "Gateway to Europe price list, Charholi: 2 BHK from ₹61 lakh and 3 BHK from ₹95 lakh all-inclusive, with sizes and how to get the current cost sheet.",
+  ["All-inclusive prices run from ₹61 lakh (566 sq ft 2 BHK) to ₹1.17 crore (1,098 sq ft 3 BHK).",
+   "Terms and conditions apply and prices are subject to change; ask for the current cost sheet.",
+   "Compare the all-inclusive total with other projects, not just the base rate."],
   """
 <h2 id="sizes">Home sizes and unit mix</h2>
 <p>Gateway to Europe by Jhamtani Group offers five home sizes in two configurations. The 2 BHK homes have a carpet area of 566 sq ft and 715 sq ft. The 3 BHK homes have a carpet area of 892 sq ft, 1,003 sq ft and 1,098 sq ft. Carpet area is the floor space inside your walls, so it is the fairest number for comparing one project with another.</p>
-<table class="tbl"><thead><tr><th>Configuration</th><th>Carpet area</th><th>Best for</th></tr></thead><tbody>
-<tr><td>2 BHK</td><td>566 sq ft</td><td>First homes and compact families</td></tr>
-<tr><td>2 BHK</td><td>715 sq ft</td><td>Couples or small families wanting more living space</td></tr>
-<tr><td>3 BHK</td><td>892 sq ft</td><td>Growing families</td></tr>
-<tr><td>3 BHK</td><td>1,003 sq ft</td><td>Families who want a walk-in wardrobe and larger bedrooms</td></tr>
-<tr><td>3 BHK</td><td>1,098 sq ft</td><td>The largest layout in the project</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th>Configuration</th><th>Carpet area</th><th>All-inclusive price*</th><th>Best for</th></tr></thead><tbody>
+<tr><td>2 BHK</td><td>566 sq ft</td><td>₹61 Lakh</td><td>First homes and compact families</td></tr>
+<tr><td>2 BHK</td><td>715 sq ft</td><td>₹76 Lakh</td><td>Couples or small families wanting more living space</td></tr>
+<tr><td>3 BHK</td><td>892 sq ft</td><td>₹95 Lakh</td><td>Growing families</td></tr>
+<tr><td>3 BHK</td><td>1,003 sq ft</td><td>₹1.07 Cr</td><td>Families who want a walk-in wardrobe and larger bedrooms</td></tr>
+<tr><td>3 BHK</td><td>1,098 sq ft</td><td>₹1.17 Cr</td><td>The largest layout in the project</td></tr></tbody></table>
+<p class="note">*All-inclusive prices as given in the developer's brochure. Terms and conditions apply, and prices and offers are subject to change as per approvals and availability.</p>
 <h2 id="price">What the price depends on</h2>
-<p>The price of a home at Gateway to Europe depends on the unit size, the tower and floor, the launch offer running at the time and the payment plan you choose. Because availability and offers change, the sales team shares the current price list on request instead of this page printing numbers that could go out of date. The enquiry form on every page sends your request straight to the sales desk.</p>
+<p>The figures above are the all-inclusive prices listed for each size. The final amount for your home can depend on the tower and floor, the launch offer running at the time and the payment plan you choose. Because availability and offers change, ask the sales team for the current cost sheet in writing before you pay anything. The enquiry form on every page sends your request straight to the sales desk.</p>
 <h2 id="cost-sheet">How to read the cost sheet you receive</h2>
 <p>Ask for an all-inclusive figure. A complete cost sheet normally separates the agreement value from stamp duty, registration charges, GST and any one-time charges such as maintenance deposits or club membership. Two projects can look very different on the basic rate and end up close once everything is added, so compare the final total payable.</p>
 <ul>
@@ -326,7 +329,7 @@ g("2-bhk-vs-3-bhk-in-charholi", "buying",
    "Compare the all-inclusive total, not just the base rate."],
   """
 <h2 id="sizes">The sizes on offer</h2>
-<p>Gateway to Europe offers 2 BHK homes with a carpet area of 566 sq ft or 715 sq ft, and 3 BHK homes with 892, 1,003 or 1,098 sq ft. The gap between the largest 2 BHK and the smallest 3 BHK is only 177 sq ft, so the decision is often about layout and future needs rather than raw size.</p>
+<p>Gateway to Europe offers 2 BHK homes with a carpet area of 566 sq ft or 715 sq ft, and 3 BHK homes with 892, 1,003 or 1,098 sq ft. The gap between the largest 2 BHK and the smallest 3 BHK is only 177 sq ft, so the decision is often about layout and future needs rather than raw size. The brochure's all-inclusive prices run from ₹61 lakh for the 566 sq ft 2 BHK to ₹76 lakh for the 715 sq ft 2 BHK, and from ₹95 lakh for the 892 sq ft 3 BHK to ₹1.17 crore for the 1,098 sq ft 3 BHK (terms and conditions apply).</p>
 <h2 id="two">When a 2 BHK fits</h2>
 <ul>
 <li>A couple or a small family living in the home themselves.</li>

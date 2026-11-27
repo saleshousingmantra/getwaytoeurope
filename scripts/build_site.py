@@ -115,7 +115,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
 ORG_ID = DOMAIN + "/#organization"
 def org():
     return {"@type": ["RealEstateAgent", "Organization"], "@id": ORG_ID, "name": f"{NAME} by {DEV}", "url": DOMAIN + "/",
-            "logo": DOMAIN + "/images/icon-512.png", "image": OG,
+            "logo": DOMAIN + "/images/icon-512.png", "image": OG, "priceRange": "₹61 Lakh - ₹1.17 Cr",
             "address": {"@type": "PostalAddress", "streetAddress": "Pathare Chowk, Charholi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
             "areaServed": {"@type": "City", "name": "Pune"},
             "contactPoint": [{"@type": "ContactPoint", "url": DOMAIN + "/#contact", "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Marathi"]}]}
@@ -226,7 +226,7 @@ def home():
     hero = "/images/gallery/amenity-podium-landscape.webp"
     pre = f'<link rel="preload" as="image" href="/images/gallery/amenity-podium-landscape-800.webp" imagesrcset="/images/gallery/amenity-podium-landscape-480.webp 480w, /images/gallery/amenity-podium-landscape-800.webp 800w, {hero} 1600w" imagesizes="100vw" fetchpriority="high" type="image/webp">\n'
     title = f"{BRAND} | 2 & 3 BHK Flats in Pune"
-    desc = "Gateway to Europe by Jhamtani Group, Charholi, Pune: 2 & 3 BHK flats, 566–1,098 sq ft carpet, 10 acres, 8 towers, 50+ amenities. Enquire for price."
+    desc = "Gateway to Europe by Jhamtani Group, Charholi, Pune: 2 & 3 BHK flats from ₹61 Lakh, 566–1,098 sq ft carpet, 8 towers, 50+ amenities."
     faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
     amen = ["Swimming pool", "Clubhouse", "Mini theatre", "Sports courts", "Pet park", "Children's play area", "Senior zone", "Crèche", "Open theatre", "Gymnasium"]
@@ -246,6 +246,9 @@ def home():
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in amen],
          "containsPlace": [{"@id": a["@id"]} for a in apts], "brand": {"@type": "Brand", "name": NAME}},
         *apts,
+        *[{"@type": "Product", "@id": DOMAIN + "/#offer-" + c["type"].split()[0] + "-bhk", "name": f'{c["type"]} Apartment at {SHORT}', "description": f'{c["type"]} homes of {c["range"]} carpet area at {SHORT}.',
+           "image": OG, "brand": {"@id": ORG_ID},
+           "offers": {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": c["low"], "highPrice": c["high"], "offerCount": len(c["sizes"]), "seller": {"@id": ORG_ID}}} for c in CONFIGS],
         {"@type": "ImageObject", "@id": DOMAIN + "/#img-hero", "contentUrl": DOMAIN + hero, "url": DOMAIN + hero, "caption": A("podium landscape (artist's impression)"), "width": 1600, "height": 842},
         {"@type": "ItemList", "name": f"{NAME} project pages", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g_["title"], "url": DOMAIN + guide_path(g_)} for i, g_ in enumerate([x for x in GUIDES if x["cat"] == "project"])]},
         crumbs([("Pune Real Estate", "/"), ("Charholi", "/"), (NAME, "/")]),
@@ -255,7 +258,7 @@ def home():
     chev = ic("chevron", "ic chev")
 
     cfg = "".join(f"""<button type="button" class="price-card rv" data-open-modal data-plan="{c["type"]}"><span class="pc-ic">{ic("bed")}</span>
-<span class="pc-body"><strong>{c["type"]}</strong><span>{c["range"].replace("–", " – ").replace("sq ft", "sq.ft.")} carpet</span><em>Price on request</em></span><span class="pc-go">{ic("arrow")}</span></button>""" for c in CONFIGS)
+<span class="pc-body"><strong>{c["type"]}</strong><span>{c["range"].replace("–", " – ").replace("sq ft", "sq.ft.")} carpet</span><em>₹ {c["from"].replace("₹", "").strip()}*<small> Onwards</small></em></span><span class="pc-go">{ic("arrow")}</span></button>""" for c in CONFIGS)
     cfg += f"""<button type="button" class="price-card rv" data-open-modal data-plan="Not sure yet"><span class="pc-ic">{ic("tag")}</span>
 <span class="pc-body"><strong>Launch offers</strong><span>Current cost sheet and offers</span><em>On enquiry</em></span><span class="pc-go">{ic("arrow")}</span></button>"""
 
@@ -305,7 +308,7 @@ def home():
         <li>{ic("sparkle")}<span>50+ Lifestyle<br>Amenities</span></li>
         <li>{ic("land")}<span>10 Acres<br>8 Towers</span></li>
       </ul>
-      <div class="price-box"><small>Carpet area from</small><strong>566 sq.ft.</strong></div>
+      <div class="price-box"><small>All-inclusive from</small><strong>₹ 61 Lakh*</strong></div>
       <div class="hero-actions">
         <button class="btn btn-gold" data-open-modal>Enquire Now{ic("arrow")}</button>
         <button class="btn btn-ghost" data-open-modal data-plan="2 BHK">{ic("file")}Get Cost Sheet</button>
@@ -333,12 +336,12 @@ def home():
 
 <section class="section band" id="configurations" aria-labelledby="configTitle"><div class="container">
   <h2 id="configTitle" class="section-title light rv">Configuration <span class="hl">&amp; Pricing in Charholi</span></h2>
-  <p class="lead light rv">Five layouts from 566 to 1,098 sq.ft. carpet. The current price list and launch offers are shared on enquiry.</p>
+  <p class="lead light rv">All-inclusive prices from ₹61 Lakh. Current cost sheet and launch offers are shared on enquiry.</p>
   <div class="price-list">{cfg}</div>
-  <details class="cost-table rv"><summary>{ic("file")}View all unit sizes{chev}</summary>
-  <div class="table-wrap"><table><caption class="sr-only">Carpet areas of 2 and 3 BHK homes</caption><thead><tr><th scope="col">Type</th><th scope="col">Carpet area (sq.ft.)</th></tr></thead><tbody>
-  <tr><td>2 BHK</td><td>566</td></tr><tr><td>2 BHK</td><td>715</td></tr><tr><td>3 BHK</td><td>892</td></tr><tr><td>3 BHK</td><td>1,003</td></tr><tr><td>3 BHK</td><td>1,098</td></tr></tbody></table></div>
-  <p class="note">Carpet areas as per the developer's brochure. Prices and offers are subject to change as per approvals. <a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">How the price list works</a>.</p></details>
+  <details class="cost-table rv"><summary>{ic("file")}View all sizes and prices{chev}</summary>
+  <div class="table-wrap"><table><caption class="sr-only">Carpet areas and all-inclusive prices of 2 and 3 BHK homes</caption><thead><tr><th scope="col">Type</th><th scope="col">Carpet area (sq.ft.)</th><th scope="col">All-inclusive price*</th></tr></thead><tbody>
+  {"".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in PRICES)}</tbody></table></div>
+  <p class="note">*All-inclusive prices and carpet areas as per the developer's brochure. Terms and conditions apply; prices and offers are subject to change as per approvals. <a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">How the price list works</a>.</p></details>
 </div></section>
 
 <section class="section" id="overview" aria-labelledby="overviewTitle"><div class="container">

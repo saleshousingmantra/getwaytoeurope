@@ -16,7 +16,7 @@ After any change to CSS or JS, bump `VER` in `scripts/content.py` and rebuild, s
 | Item | Where to add it |
 |---|---|
 | MahaRERA registration number | `FAQ`, RERA page copy and footer text; add `identifier` to the ApartmentComplex schema in `build_site.py` |
-| Prices and cost sheet (shown as "on request") | `CONFIGS`, price-list guide and FAQ in `content.py`; add `offers` to the schema |
+| Full cost sheet (stamp duty, registration, GST) and launch offers | The all-inclusive prices in `PRICES` and `CONFIGS` come from the brochure (terms and conditions apply); extend the price-list guide when the cost sheet arrives |
 | Possession date | FAQ |
 | Street address, pincode, map coordinates | `org()` and `home()` in `build_site.py` |
 | Manager name and email | `js/config.js` |

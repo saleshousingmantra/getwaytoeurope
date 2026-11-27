@@ -693,3 +693,4 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 .mp figcaption{font-size:13px;color:var(--muted);padding:10px 14px}
 .mp figcaption a{color:var(--gold-2);font-weight:600}
 .form-meta:has(> span:only-child){grid-template-columns:1fr}.form-meta:has(> span:only-child)>span{justify-content:center}
+.cost-table table{min-width:0;width:100%}.cost-table th,.cost-table td{white-space:normal}
