@@ -43,7 +43,7 @@ for k,v in list(titles.items())+list(descs.items()):
     if len(v)>1:bad.append(('duplicate',k[:60],v))
 # FAQ schema == visible
 h=BeautifulSoup(open(ROOT+'/index.html',encoding='utf8').read(),'html.parser')
-vis=[(d.summary.get_text().strip(),d.p.get_text().strip()) for d in h.select('details.faq')]
+vis=[(d.summary.get_text().strip(),d.p.get_text().strip()) for d in h.select('div.faq details')]
 for sc in h.find_all('script',{'type':'application/ld+json'}):
     j=json.loads(sc.string)
     for n in j.get('@graph',[]):
@@ -58,7 +58,7 @@ idx=[f[len(ROOT):] for f in files if not any(x in f for x in('thank-you','404','
 print('pages',len(files),'indexable',len(idx),'sitemap urls',len(sm))
 words={}
 for f in files:
-    s=BeautifulSoup(open(f,encoding='utf8').read(),'html.parser');m=s.find('main');words[f[len(ROOT):]]=len(m.get_text().split())
+    s=BeautifulSoup(open(f,encoding='utf8').read(),'html.parser');m=s.find('main') or s.find('article') or s.body;words[f[len(ROOT):]]=len(m.get_text().split())
 print({k.replace('/index.html',''):v for k,v in words.items()})
 print('PROBLEMS:',len(bad))
 for b in bad:print(b)

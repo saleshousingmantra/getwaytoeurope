@@ -1,6 +1,6 @@
 # Gateway to Europe, Charholi (https://gatewaytoeurope.com)
 
-Static HTML/CSS/JS site. Every page is generated from `scripts/content.py` (facts and copy) and `scripts/build_site.py` (layout):
+Static HTML/CSS/JS site, styled to match United Athila (green and gold, Montserrat and Inter, same section layout and guide pages). Every page is generated from `scripts/content.py` (facts and copy) and `scripts/build_site.py` (layout):
 
 ```bash
 python3 scripts/build_site.py   # rebuilds index.html, /blog/**, /sitemap/, sitemap.xml, robots.txt, .htaccess
