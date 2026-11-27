@@ -227,7 +227,7 @@ def home():
     pre = f'<link rel="preload" as="image" href="/images/gallery/amenity-podium-landscape-800.webp" imagesrcset="/images/gallery/amenity-podium-landscape-480.webp 480w, /images/gallery/amenity-podium-landscape-800.webp 800w, {hero} 1600w" imagesizes="100vw" fetchpriority="high" type="image/webp">\n'
     title = f"{BRAND} | 2 & 3 BHK Flats in Pune"
     desc = "Gateway to Europe by Jhamtani Group, Charholi, Pune: 2 & 3 BHK flats, 566–1,098 sq ft carpet, 10 acres, 8 towers, 50+ amenities. Enquire for price."
-    faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
     amen = ["Swimming pool", "Clubhouse", "Mini theatre", "Sports courts", "Pet park", "Children's play area", "Senior zone", "Crèche", "Open theatre", "Gymnasium"]
     apts = [{"@type": "Apartment", "@id": DOMAIN + "/#apt-" + c["type"].split()[0].lower() + "-bhk", "name": f'{c["type"]} Apartment at {SHORT}', "numberOfBedrooms": int(c["type"][0]),
@@ -278,7 +278,7 @@ def home():
                    for f, d in GALLERY if f not in skip)
     club = "".join(f"<li><b>{l}</b><span>{t}</span></li>" for l, t in CLUB_LEVELS)
     conn = "".join(f'<li><span class="ic-badge">{ic(CONN_ICON[a])}</span><div><strong>{a}</strong><small>Approximate</small></div><span class="tag">{b}</span></li>' for a, b in CONNECT)
-    faq = "".join(f'<details><summary>{E(q)}{chev}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
+    faq = "".join(f'<details><summary>{E(f[0])}{chev}</summary><p>{E(f[1])}' + (f' <a href="{f[2]}">{E(f[3])}</a>' if len(f) > 2 else "") + '</p></details>' for f in FAQ)
     gl = [x for x in GUIDES if x["slug"] in ("living-in-charholi-pune", "2-bhk-vs-3-bhk-in-charholi", "charholi-connectivity-airport-ring-road-metro")]
     glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{img(GUIDE_IMG[x["slug"]], A(GUIDE_ALT[x["slug"]]), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 78vw")}<em>{CAT_LABEL[x["cat"]]}</em></span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
@@ -454,6 +454,7 @@ GUIDE_IMG = {
     "hospitals-and-shopping-near-charholi": "/images/plans/neighbourhood-map-schools-hospitals.webp",
     "2-bhk-vs-3-bhk-in-charholi": "/images/plans/floor-plan-3bhk-1003-sqft.webp",
     "how-to-read-a-flat-cost-sheet": "/images/gallery/amenity-seating-area-pergola.webp",
+    "newly-launched-flat-buying-checklist": "/images/gallery/clubhouse-exterior.webp",
 }
 GUIDE_ALT = {
     "gateway-to-europe-price-list": "master plan of the project",
@@ -467,6 +468,7 @@ GUIDE_ALT = {
     "hospitals-and-shopping-near-charholi": "neighbourhood map with hospitals and retail",
     "2-bhk-vs-3-bhk-in-charholi": "3 BHK 1,003 sq ft floor plan",
     "how-to-read-a-flat-cost-sheet": "pergola seating area (artist's impression)",
+    "newly-launched-flat-buying-checklist": "The Club, the European-style clubhouse (artist's impression)",
 }
 CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide"}
 
@@ -498,6 +500,8 @@ def body_plans():
 </ul>
 <h2 id="towers">Tower floor plans</h2>
 <p>The project has eight towers, A to H. The brochure provides three typical floor plans: one for Towers A and C, one for Towers B and D, and one for Towers E, F, G and H. The tower plans show how the units are arranged around the cores and which homes get which orientation.</p>
+<h2 id="furniture">Test the plan with your furniture</h2>
+<p>Print the plan or open it on a large screen, then measure your bed, sofa and dining table and mark them to scale. Check door swings, the wall available for a television, and whether the kitchen has room for a refrigerator and a washing machine. A plan that looks generous can feel tight once furniture is placed, so do this for the specific size you are considering.</p>
 <h2 id="look">What to look for in a plan</h2>
 <ol>
 <li>Count the walls of each room that touch the outside, because that decides light and air.</li>
@@ -523,6 +527,13 @@ def body_amen():
 <p>The clubhouse, called The Club, spreads over four levels. This is what each level lists in the brochure.</p>
 <table class="tbl"><thead><tr><th>Level</th><th>What is on it</th></tr></thead><tbody>{club}</tbody></table>
 {img("/images/gallery/clubhouse-exterior.webp", A("The Club, the European-style clubhouse (artist's impression)"), "gimg", "(min-width:900px) 700px, 100vw")}
+<h2 id="ages">Amenities by age group</h2>
+<ul>
+<li><strong>Children:</strong> the bridge and play area, the treehouse play zone, the children's play area, the kids' pool, the crèche and the play courts.</li>
+<li><strong>Teenagers and adults:</strong> the basketball and multipurpose courts, badminton, table tennis, the gym, cardio and weight-training zones, arcade and virtual gaming.</li>
+<li><strong>Families:</strong> the mini theatre, the open theatre lawn, the pool deck, the pergola seating area and the podium landscape.</li>
+<li><strong>Seniors:</strong> the senior zone and lounge, the temple, the fountain area and quiet seating along the garden paths.</li>
+</ul>
 <h2 id="ask">Questions to ask before you book</h2>
 <ul>
 <li>Which amenities will be ready when the first towers are handed over?</li>
@@ -549,6 +560,15 @@ def body_over():
 {img("/images/plans/master-plan-greyscale.webp", A("site layout showing the pool zone, club zones and commercial zones"), "gimg", "(min-width:900px) 700px, 100vw")}
 <h2 id="loc">Location in short</h2>
 <p>The project is at Pathare Chowk in Charholi, near Pride World City, close to the proposed Pune Ring Road. The brochure lists the airport at about 12 km and several IT hubs within roughly 25 to 50 minutes. Read the <a href="/blog/locality/charholi-connectivity-airport-ring-road-metro/">connectivity guide</a> for each figure.</p>
+<h2 id="suits">Who the project suits</h2>
+<p>With 2 BHK homes from 566 sq ft and 3 BHK homes up to 1,098 sq ft, the project covers first-time buyers, growing families and those who want more room. The brochure's emphasis on a senior zone, a temple, a crèche and play areas suggests it is planned for several generations living together, but check the final amenity list against the sanctioned plans.</p>
+<h2 id="asks">Questions to ask the sales team</h2>
+<ul>
+<li>Which towers and floors are available, and in what order will towers be built?</li>
+<li>Which amenities will be handed over with each phase?</li>
+<li>What is the RERA registration number and the declared completion date?</li>
+<li>What is included in the quoted price, and what is charged extra?</li>
+</ul>
 <h2 id="next">Where to go next</h2>
 <ul>
 <li><a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">Price list and how the cost sheet works</a></li>

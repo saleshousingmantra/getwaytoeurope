@@ -7,7 +7,7 @@ NAME = "Gateway to Europe"
 BRAND = "Gateway to Europe Charholi"
 SHORT = "Gateway to Europe, Charholi"
 DEV = "Jhamtani Group"
-VER = "20261127h"
+VER = "20261127l"
 TODAY = "2026-11-27"
 MAPQ = "Pathare+Chowk,+Charholi,+Pune"
 MAPLINK = "https://www.google.com/maps/search/?api=1&query=Pathare+Chowk+Charholi+Pune"
@@ -19,21 +19,27 @@ CONFIGS = [
 
 FAQ = [
     ("Where is Gateway to Europe located?",
-     "Gateway to Europe is at Pathare Chowk, Charholi, Pune, near Pride World City, with quick access to the proposed Pune Ring Road."),
+     "Gateway to Europe is at Pathare Chowk, Charholi, Pune, near Pride World City, with quick access to the proposed Pune Ring Road.",
+     "/blog/locality/living-in-charholi-pune/", "Read about living in Charholi."),
     ("Who is the developer of Gateway to Europe?",
      "The developer is Jhamtani Group."),
     ("What home sizes are available at Gateway to Europe?",
-     "2 BHK homes of 566 and 715 sq ft carpet area, and 3 BHK homes of 892, 1,003 and 1,098 sq ft carpet area."),
+     "2 BHK homes of 566 and 715 sq ft carpet area, and 3 BHK homes of 892, 1,003 and 1,098 sq ft carpet area.",
+     "/blog/gateway-to-europe/gateway-to-europe-floor-plans/", "See all floor plans."),
     ("How big is the project?",
      "The project sits on a 10-acre land parcel with 8 residential towers and 2.6 acres of green space."),
     ("What amenities does Gateway to Europe offer?",
-     "More than 50 lifestyle amenities, including a swimming pool, a clubhouse with over 15,000 sq ft of enclosed amenities, a mini theatre, sports courts, a pet park, a children's play area and a senior zone."),
+     "More than 50 lifestyle amenities, including a swimming pool, a clubhouse with over 15,000 sq ft of enclosed amenities, a mini theatre, sports courts, a pet park, a children's play area and a senior zone.",
+     "/blog/gateway-to-europe/gateway-to-europe-amenities/", "See every amenity."),
     ("What is the price of a 2 BHK or 3 BHK at Gateway to Europe?",
-     "Prices and launch offers change with availability, so the current cost sheet is shared on enquiry. Use the enquiry form or the Call and WhatsApp buttons to get it."),
+     "Prices and launch offers change with availability, so the current cost sheet is shared on enquiry. Use the enquiry form or the Call and WhatsApp buttons to get it.",
+     "/blog/gateway-to-europe/gateway-to-europe-price-list/", "How the price list works."),
     ("Is Gateway to Europe RERA registered?",
-     "The project's RERA registration number will be published on this site as soon as the developer confirms it. Before booking any home, verify the registration on the MahaRERA website."),
+     "The project's RERA registration number will be published on this site as soon as the developer confirms it. Before booking any home, verify the registration on the MahaRERA website.",
+     "/blog/gateway-to-europe/gateway-to-europe-rera-details/", "How to verify a project on MahaRERA."),
     ("How well connected is Charholi?",
-     "As per the developer's brochure, Pune International Airport is about 12 km away and the proposed Pune Ring Road is a few minutes from the project. The brochure also lists the Mumbai–Pune Expressway, Nashik Phata, Kharadi and Viman Nagar within roughly 20 to 40 minutes. Timings are approximate and vary with traffic."),
+     "As per the developer's brochure, Pune International Airport is about 12 km away and the proposed Pune Ring Road is a few minutes from the project. The brochure also lists the Mumbai–Pune Expressway, Nashik Phata, Kharadi and Viman Nagar within roughly 20 to 40 minutes. Timings are approximate and vary with traffic.",
+     "/blog/locality/charholi-connectivity-airport-ring-road-metro/", "Read the connectivity guide."),
     ("When will possession be given?",
      "A possession date has not been confirmed on this site. Ask the sales team for the date declared in the RERA registration once it is published."),
 ]
@@ -163,6 +169,13 @@ g("gateway-to-europe-rera-details", "project",
 <li>Check the approved building plans and the carpet areas against what you were shown.</li>
 <li>Compare the registered project name with the name on your booking form and agreement.</li>
 </ol>
+<h2 id="flags">Warning signs</h2>
+<ul>
+<li>A promoter who will not share the registration number in writing.</li>
+<li>A project name, address or carpet area that differs between the brochure, the agreement and the RERA page.</li>
+<li>Pressure to pay a large booking amount before you have seen the draft agreement.</li>
+<li>Payments requested to an account other than the one named on the RERA page.</li>
+</ul>
 <h2 id="checks">Other documents to ask for</h2>
 <ul>
 <li>The title documents and the commencement certificate for the project.</li>
@@ -210,6 +223,8 @@ g("living-in-charholi-pune", "locality",
 <li>Look at what is under construction nearby, because that tells you what the area will be like in two or three years.</li>
 <li>Ask the sales team which infrastructure items are operational today and which are only planned.</li>
 </ul>
+<h2 id="rhythm">What a normal day looks like</h2>
+<p>Charholi is a mix of established village streets and new residential projects, so expect busy roads at school and office hours and quieter evenings inside the gated communities. Plan your errands around the nearby markets and the retail names listed in the brochure, and keep a note of the nearest pharmacy and hospital. Spend an evening and a weekend morning in the area before you decide.</p>
 <h2 id="how">How this guide was compiled</h2>
 <p>This guide uses the place names and approximate travel times printed in the developer's brochure and general knowledge of Pune's road layout. It does not state exact distances. Use the Google Maps link below to measure routes yourself.</p>
 <p><a href="MAPLINK" rel="noopener">Open Pathare Chowk, Charholi in Google Maps</a></p>
@@ -234,6 +249,8 @@ g("charholi-connectivity-airport-ring-road-metro", "locality",
 <p>The proposed Pune Ring Road is the main infrastructure story for Charholi. The brochure map shows the ring passing close to the project and describes it as a regional connector that can reduce pressure on the city's inner roads. Because it is a proposed project, buyers should treat it as potential rather than a fact and watch for official progress announcements.</p>
 <h2 id="metro">Metro</h2>
 <p>The brochure mentions an upcoming metro line (Dapodi to Charholi) at about 10 minutes from the project, marked with an asterisk. It also shows Pune's existing and approved metro lines on its index map. Metro plans change, so confirm the alignment and the opening date before treating any station as a reason to buy.</p>
+<h2 id="test">Test your own commute</h2>
+<p>The brochure times are a guide. Before you decide, drive from Pathare Chowk to your workplace at the hour you would normally travel, on a weekday and again on a weekend, and note the time. Repeat after rain, because Pune's roads slow down sharply. If you plan to use the metro or the Ring Road, check its current status first.</p>
 <h2 id="jobs">Reaching jobs</h2>
 <p>Kharadi, Viman Nagar and Magarpatta are shown at roughly 25 to 35 minutes, and Hinjawadi at 45 to 50 minutes. For those commuting to Chakan or Talegaon MIDC, the brochure shows industrial zones to the north-west. Always test your own commute at peak hours.</p>
 <p>Next, read about <a href="/blog/locality/living-in-charholi-pune/">daily life in Charholi</a> or the <a href="/blog/gateway-to-europe/gateway-to-europe-pune-overview/">project overview</a>.</p>
@@ -252,6 +269,10 @@ g("schools-and-colleges-near-charholi", "locality",
 <p>Schools named in this band are RKL Galaxy International School, Oracle International School, Sparkles International School and Radcliffe School. The colleges listed are MIT Arts, Commerce and Science College and the D.Y. Patil Technical Campus.</p>
 <h2 id="four-six">4 to 6 km</h2>
 <p>Further out, the brochure names Master Mind Global School, Pragatti International School and Little Sprouts Preschool, along with the Army Institute of Technology (AIT), Marathwada Mitra Mandal's Institute of Technology and MMIED's College of Architecture.</p>
+<h2 id="timing">Transport and timing</h2>
+<p>A school that looks close on the map can be a long ride at 7 a.m. on a school day. Ask each school whether it runs a bus to Charholi and where the nearest stop is, and drive the route yourself at the hour your child would travel. Check the school's timings against your own work hours, and find out what happens on days with no bus.</p>
+<h2 id="admission">When to start</h2>
+<p>Admissions at popular schools open many months before the academic year, and some keep waiting lists. Start by listing three schools, visit each campus, and ask for the admission calendar, the age cut-off and the documents needed. Ask about the fee structure and any one-time admission charges at the same visit. Keep a copy of your address proof ready, because some schools give weight to nearby residents and your agreement for sale may be needed.</p>
 <h2 id="choose">How to choose a school</h2>
 <ul>
 <li>Check the board (CBSE, ICSE, IB or state) and whether it runs up to Class 12.</li>
@@ -277,6 +298,15 @@ g("hospitals-and-shopping-near-charholi", "locality",
 <p>Within about 2 km the brochure lists local markets, grocery stores, pharmacies, banking and ATMs. In the 2 to 4 km band it names Town Plaza, Atlantis City, Gaurav Fresh Mart (Qualitatt) and the Charholi and Wadmukhwadi markets, plus Anandvan Gokhale Mala for recreation. Between 4 and 6 km it names Goodwill Square, Reliance SMART, Smart Bazaar, Morya Mart and the Bhaji Mandai at Lohegaon.</p>
 <h2 id="banks">Banks</h2>
 <p>The brochure lists SBI, HDFC Bank, ICICI Bank, Axis Bank and Bank of Maharashtra in the wider catchment.</p>
+<h2 id="emergency">Plan for emergencies before you move in</h2>
+<p>Know which hospital you would go to at night, and test the route once. Save the numbers of two hospitals and an ambulance service, and ask neighbours which one they actually use. A large multispeciality hospital may be a few minutes further than a small clinic but can treat more cases without a transfer. Ask your family doctor which nearby hospitals accept your health insurance for cashless treatment, because the network list differs by insurer.</p>
+<h2 id="compare">How to compare two hospitals</h2>
+<ul>
+<li>Is there a 24-hour emergency department, and is a doctor on duty at night?</li>
+<li>Are an intensive care unit, a blood bank and a pharmacy on the premises?</li>
+<li>Which specialities are available, and which doctors are visiting rather than permanent?</li>
+<li>How does the road to it behave at peak hours, on a rainy day and late at night?</li>
+</ul>
 <h2 id="tips">Questions to ask on a visit</h2>
 <ul>
 <li>Which hospital has a 24-hour emergency department and an ambulance service?</li>
@@ -311,6 +341,8 @@ g("2-bhk-vs-3-bhk-in-charholi", "buying",
 </ul>
 <h2 id="layout">What the plans show</h2>
 <p>According to the developer's plan notes, the 3 BHK layouts at 1,003 and 1,098 sq ft are two-sided open flats with a parallel kitchen, an L-shaped living and dining area and a walk-in wardrobe. The smallest 2 BHK has an L-shaped kitchen platform, a rectangular living and dining space and an extra wardrobe niche. Open each drawing on the <a href="/blog/gateway-to-europe/gateway-to-europe-floor-plans/">floor plans page</a> and judge the furniture fit yourself.</p>
+<h2 id="long">Think five years ahead</h2>
+<p>A home is easiest to live in when it fits the household you will have, not only the one you have today. If a parent may move in, if you expect a child, or if you will work from home, the extra bedroom of a 3 BHK is used every day. If you are likely to move within a few years, a compact 2 BHK may be simpler to sell or rent out. Neither is automatically the better investment, so decide on how you will live in it.</p>
 <h2 id="decide">How to decide</h2>
 <ol>
 <li>Write down the number of people who will live there in five years.</li>
@@ -341,6 +373,13 @@ g("how-to-read-a-flat-cost-sheet", "buying",
 <p>Percentages and limits change from time to time, so ask for the current rates and verify them with official sources.</p>
 <h2 id="compare">Comparing two projects</h2>
 <p>Add every line to reach a single total payable, then divide by the carpet area to get a cost per sq ft. Use carpet area for both projects, because some projects quote on saleable or built-up area, which is larger.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li>Comparing a rate per sq ft that is quoted on different areas. Always ask which area the rate applies to.</li>
+<li>Forgetting one-time charges that are not in the agreement value, such as deposits and membership fees.</li>
+<li>Assuming a verbal discount will appear in the agreement. If it is not written, it is not guaranteed.</li>
+<li>Paying a booking amount before reading the payment schedule and the cancellation terms.</li>
+</ul>
 <h2 id="ask">Questions to ask</h2>
 <ol>
 <li>What is the all-inclusive price for my chosen unit and floor?</li>
@@ -348,7 +387,37 @@ g("how-to-read-a-flat-cost-sheet", "buying",
 <li>What is the payment schedule and is it linked to construction stages?</li>
 <li>Which launch offers apply, and are they in writing?</li>
 </ol>
-<p>For Gateway to Europe, ask for the cost sheet using the form on the <a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">price list page</a>.</p>
+<p>For Gateway to Europe, ask for the cost sheet using the form on the <a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">price list page</a>. Keep the sheet with your booking form and compare it line by line with the final agreement, because any difference should be explained before you pay.</p>
+""" + CTA)
+
+g("newly-launched-flat-buying-checklist", "buying",
+  "Buying a Newly Launched Flat: Checklist",
+  "A practical checklist for buying a newly launched flat in Pune: RERA, approvals, the agreement, payments and site visit, with what to ask the sales team.",
+  ["Verify the RERA registration and the approvals before paying any booking amount.",
+   "Read the draft agreement and the payment schedule in full.",
+   "Visit the site, ask about phases and compare the all-inclusive cost."],
+  """
+<h2 id="why">Why launch-stage buying needs extra care</h2>
+<p>When a project is newly launched, the building is mostly a plan. You are buying on the strength of drawings, a brochure and the promoter's record, so the paperwork matters more than it does for a ready home. The upside can be a wider choice of floors and units and early offers; the risk is that you are relying on promises. A short, disciplined checklist protects you, and it takes less than an afternoon to complete. Treat any item you cannot tick as a reason to pause, not as a detail to settle later.</p>
+<h2 id="before">Before you pay anything</h2>
+<ol>
+<li>Ask for the RERA registration number in writing and check it on the MahaRERA website. Our <a href="/blog/gateway-to-europe/gateway-to-europe-rera-details/">RERA guide</a> lists the steps.</li>
+<li>Confirm the promoter's name on the RERA page matches the name on the booking form.</li>
+<li>Ask for the sanctioned plans and check that the carpet area of your unit matches the brochure.</li>
+<li>Ask for the all-inclusive cost sheet and keep a copy. See <a href="/blog/buying-guides/how-to-read-a-flat-cost-sheet/">how to read a cost sheet</a>.</li>
+</ol>
+<h2 id="agreement">The agreement for sale</h2>
+<p>Read every clause before you sign. Look for the declared completion date, the delay terms, the payment schedule, what happens if you cancel, and the list of amenities and specifications. If a verbal promise matters to you, such as a parking space or a discount, make sure it is written into the agreement.</p>
+<h2 id="payments">Payments</h2>
+<ul>
+<li>Pay only to the account named in the agreement and on the RERA page.</li>
+<li>Prefer payments linked to construction stages over large upfront amounts.</li>
+<li>Keep receipts for every payment, and check that each one shows your unit number.</li>
+</ul>
+<h2 id="visit">Your site visit</h2>
+<p>Visit the location and the sales office. Walk around the neighbourhood at different hours and read <a href="/blog/locality/living-in-charholi-pune/">our guide to living in Charholi</a> before you go. Ask which towers are being built first, which amenities arrive with each phase, and how the sales team handles changes to plans.</p>
+<h2 id="compare">Comparing with other projects</h2>
+<p>Compare homes on carpet area, total payable, the promoter's delivery record and the stage of approvals. A lower price with a weaker track record or a later completion date may cost more in the long run. For the home sizes at Gateway to Europe, see <a href="/blog/buying-guides/2-bhk-vs-3-bhk-in-charholi/">2 BHK vs 3 BHK in Charholi</a>.</p>
 """ + CTA)
 
 
