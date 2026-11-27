@@ -64,7 +64,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
     assert len(title) <= 60, (len(title), title)
     assert len(desc) <= 160, (len(desc), desc)
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, indent=2)}</script>' for j in jsonld)
-    blogcss = f'\n<link rel="stylesheet" href="/css/blog.css?v={VER}">' if blog else ""
+    cssfile = "blog" if blog else "style"
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -105,7 +105,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
 <link rel="preconnect" href="https://rgzpytocxhjzxsopkrmu.supabase.co" crossorigin>
 {preload}<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/montserrat-variable.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-variable.woff2">
-<link rel="stylesheet" href="/css/style.css?v={VER}">{blogcss}
+<link rel="stylesheet" href="/css/{cssfile}.css?v={VER}">
 <script>document.documentElement.classList.add("js");</script>
 {ld}
 </head>
@@ -209,8 +209,7 @@ def modal_block():
 
 def scripts_home():
     v = f"?v={VER}"
-    return ('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>'
-            + "".join(f'<script src="/js/{f}.js{v}" defer></script>' for f in ("config", "form", "dropdown", "app", "extras")))
+    return ("".join(f'<script src="/js/{f}.js{v}" defer></script>' for f in ("config", "form", "dropdown", "app", "extras")))
 
 
 # ------------------------------------------------------------------ HOME
@@ -225,7 +224,7 @@ LANDMARKS = ["Pride World City", "Pathare Chowk", "GIIS Charholi", "Goodwill Squ
 def home():
     hero = "/images/gallery/amenity-podium-landscape.webp"
     pre = f'<link rel="preload" as="image" href="/images/gallery/amenity-podium-landscape-800.webp" imagesrcset="/images/gallery/amenity-podium-landscape-480.webp 480w, /images/gallery/amenity-podium-landscape-800.webp 800w, {hero} 1600w" imagesizes="100vw" fetchpriority="high" type="image/webp">\n'
-    title = f"{BRAND} | 2 & 3 BHK Flats in Pune"
+    title = f"{BRAND} | 2 & 3 BHK from ₹61 Lakh"
     desc = "Gateway to Europe by Jhamtani Group, Charholi, Pune: 2 & 3 BHK flats from ₹61 Lakh, 566–1,098 sq ft carpet, 8 towers, 50+ amenities."
     faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
@@ -341,7 +340,7 @@ def home():
   <details class="cost-table rv"><summary>{ic("file")}View all sizes and prices{chev}</summary>
   <div class="table-wrap"><table><caption class="sr-only">Carpet areas and all-inclusive prices of 2 and 3 BHK homes</caption><thead><tr><th scope="col">Type</th><th scope="col">Carpet area (sq.ft.)</th><th scope="col">All-inclusive price*</th></tr></thead><tbody>
   {"".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in PRICES)}</tbody></table></div>
-  <p class="note">*All-inclusive prices and carpet areas as per the developer's brochure. Terms and conditions apply; prices and offers are subject to change as per approvals. <a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">How the price list works</a>.</p></details>
+  <p class="note">*All-inclusive prices and carpet areas as per the developer's brochure. Terms and conditions apply; prices and offers are subject to change as per approvals. <a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">How the price list works</a>. See <a href="/blog/gateway-to-europe/2-bhk-flats-in-charholi-pune/">2 BHK flats in Charholi</a> and <a href="/blog/gateway-to-europe/3-bhk-flats-in-charholi-pune/">3 BHK flats in Charholi</a>.</p></details>
 </div></section>
 
 <section class="section" id="overview" aria-labelledby="overviewTitle"><div class="container">
@@ -458,6 +457,8 @@ GUIDE_IMG = {
     "2-bhk-vs-3-bhk-in-charholi": "/images/plans/floor-plan-3bhk-1003-sqft.webp",
     "how-to-read-a-flat-cost-sheet": "/images/gallery/amenity-seating-area-pergola.webp",
     "newly-launched-flat-buying-checklist": "/images/gallery/clubhouse-exterior.webp",
+    "2-bhk-flats-in-charholi-pune": "/images/plans/floor-plan-2bhk-566-sqft.webp",
+    "3-bhk-flats-in-charholi-pune": "/images/plans/floor-plan-3bhk-1098-sqft.webp",
 }
 GUIDE_ALT = {
     "gateway-to-europe-price-list": "master plan of the project",
@@ -472,13 +473,15 @@ GUIDE_ALT = {
     "2-bhk-vs-3-bhk-in-charholi": "3 BHK 1,003 sq ft floor plan",
     "how-to-read-a-flat-cost-sheet": "pergola seating area (artist's impression)",
     "newly-launched-flat-buying-checklist": "The Club, the European-style clubhouse (artist's impression)",
+    "2-bhk-flats-in-charholi-pune": "2 BHK, 566 sq ft carpet floor plan",
+    "3-bhk-flats-in-charholi-pune": "3 BHK, 1,098 sq ft carpet floor plan",
 }
 CAT_LABEL = {"project": "Project page", "locality": "Locality guide", "buying": "Buying guide"}
 
 
 def read_min(g_):
     b = g_["body"]
-    n = 480 if b.startswith("@@") else len(re.sub(r"<[^>]+>", " ", b).split())
+    n = 520 if b.startswith("@@") else len(re.sub(r"<[^>]+>", " ", b).split())
     return max(2, round(n / 200))
 
 
@@ -582,14 +585,58 @@ def body_over():
 """ + CTA
 
 
+def per_sqft(price, area):
+    return f"₹{round(price / area, -1):,.0f}"
+
+
+def body_size(kind):
+    if kind == 2:
+        rows = [("566", 61, 6100000, "floor-plan-2bhk-566-sqft"), ("715", 76, 7600000, "floor-plan-2bhk-715-sqft")]
+        head_ = "2 BHK"
+        intro = ("Gateway to Europe offers two 2 BHK layouts at Pathare Chowk, Charholi: a 566 sq ft home and a 715 sq ft home. The brochure lists all-inclusive prices of ₹61 lakh and ₹76 lakh respectively. "
+                 "Terms and conditions apply, and prices are subject to change, so ask the sales team for the current cost sheet.")
+        feat = ("<li><strong>566 sq ft:</strong> minimum corridor area, an L-shaped kitchen platform, a rectangular living and dining space and an extra wardrobe niche, as noted in the developer's plan.</li>"
+                "<li><strong>715 sq ft:</strong> the larger 2 BHK, with more room for living and bedrooms. Open the plan below and measure your furniture against it.</li>")
+        suits = ("A 2 BHK suits first-time buyers, couples and small families who want a project with a large amenity package without a 3 BHK budget. The smaller plan keeps the price lowest; the 715 sq ft plan adds room if a parent visits often or you work from home.")
+        other = '<a href="/blog/locality/living-in-charholi-pune/">living in Charholi</a>'
+        link = '<a href="/blog/buying-guides/2-bhk-vs-3-bhk-in-charholi/">2 BHK vs 3 BHK in Charholi</a>'
+    else:
+        rows = [("892", 95, 9500000, "floor-plan-3bhk-892-sqft"), ("1,003", 107, 10700000, "floor-plan-3bhk-1003-sqft"), ("1,098", 117, 11700000, "floor-plan-3bhk-1098-sqft")]
+        head_ = "3 BHK"
+        intro = ("Gateway to Europe offers three 3 BHK layouts at Pathare Chowk, Charholi: 892 sq ft, 1,003 sq ft and 1,098 sq ft. The brochure lists all-inclusive prices of ₹95 lakh, ₹1.07 crore and ₹1.17 crore. "
+                 "Terms and conditions apply, and prices are subject to change, so ask the sales team for the current cost sheet.")
+        feat = ("<li><strong>892 sq ft:</strong> the entry 3 BHK for growing families.</li>"
+                "<li><strong>1,003 sq ft and 1,098 sq ft:</strong> two-sided open flats with a parallel kitchen, an L-shaped living and dining area, a walk-in wardrobe and two bedrooms longer than 13 ft, as noted in the developer's plans.</li>")
+        suits = ("A 3 BHK suits families with children or elders, households that need a study or a guest room, and buyers who plan to stay long term. The larger plans add the walk-in wardrobe and the two-sided openness that helps light and ventilation.")
+        other = '<a href="/blog/gateway-to-europe/gateway-to-europe-amenities/">amenities</a>'
+        link = '<a href="/blog/buying-guides/2-bhk-vs-3-bhk-in-charholi/">2 BHK vs 3 BHK in Charholi</a>'
+    trs = "".join(f"<tr><td>{head_}</td><td>{a} sq ft</td><td>{'₹' + str(p) + ' Lakh' if p < 100 else '₹' + format(p / 100, '.2f') + ' Cr'}</td><td>{per_sqft(v, float(a.replace(',', '')))}</td></tr>" for a, p, v, f in rows)
+    figs = "".join(f'<figure class="gfig"><a href="/images/plans/{f}.webp" target="_blank" rel="noopener">{img(f"/images/plans/{f}.webp", A(head_ + ", " + a + " sq ft carpet floor plan"), sizes="(min-width:900px) 45vw, 90vw")}</a><figcaption>{head_}, {a} sq ft carpet</figcaption></figure>' for a, p, v, f in rows)
+    return f"""
+<h2 id="overview">{head_} homes at a glance</h2>
+<p>{intro}</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="compare"><thead><tr><th>Type</th><th>Carpet area</th><th>All-inclusive price*</th><th>Approx. per sq ft of carpet</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="note">*Prices as given in the developer's brochure; terms and conditions apply and prices are subject to change. The per sq ft figure is our own arithmetic on the listed price and carpet area, rounded, and is meant only for comparison.</p>
+<h2 id="plans">Floor plans</h2>
+<div class="gfigs">{figs}</div>
+<ul>{feat}</ul>
+<h2 id="who">Who it suits</h2>
+<p>{suits}</p>
+<h2 id="compare">How to compare with other projects</h2>
+<p>Use carpet area, not saleable area, and compare the total payable rather than the base rate. Ask which charges sit outside the all-inclusive figure, and compare the promoter's delivery record and the declared completion date. Our {link} guide and the <a href="/blog/gateway-to-europe/gateway-to-europe-price-list/">price list page</a> walk through the sizes and costs.</p>
+<h2 id="next">Next steps</h2>
+<p>Read about {other}, verify the registration on the <a href="/blog/gateway-to-europe/gateway-to-europe-rera-details/">RERA page</a> and visit the site before you decide.</p>
+""" + CTA
+
+
 def tables(b):
-    b = re.sub(r'<table class="tbl[^"]*">', '<div class="tw"><table class="compare">', b)
+    b = re.sub(r'<table class="tbl[^"]*">', '<div class="tw" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="compare">', b)
     return b.replace("</table>", "</table></div>")
 
 
 def guide_page(i, g_):
     body = g_["body"]
-    body = {"@@PLANS@@": body_plans, "@@AMENITIES@@": body_amen, "@@OVERVIEW@@": body_over}.get(body, lambda: body)()
+    body = {"@@PLANS@@": body_plans, "@@AMENITIES@@": body_amen, "@@OVERVIEW@@": body_over, "@@SIZE2@@": lambda: body_size(2), "@@SIZE3@@": lambda: body_size(3)}.get(body, lambda: body)()
     body = body.replace("@@CONNECT@@", "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in CONNECT))
     body = tables(body)
     path = guide_path(g_)
@@ -619,12 +666,13 @@ def guide_page(i, g_):
     page = f"""<body class="blog">
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
+<main id="main">
 <section class="bhero">{img(im, A(GUIDE_ALT[g_["slug"]]), "", "100vw", eager=True)}
 <div class="container"><p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog/">Guides</a> &rsaquo; <a href="/blog/{cat_slug}/">{cat_name}</a></p>
 <span class="tag-pill">{CAT_LABEL[g_["cat"]]}</span><h1>{brandspan}{E(title)}</h1><p class="dek">{E(g_["desc"])}</p>
 <div class="metarow"><span>{read_min(g_)} min read</span><span>Updated {TODAY}</span><span>{SHORT}</span><button type="button" class="copybtn" data-copy>Copy link</button></div></div></section>
 <div class="post-layout container"><article class="post-body">
-<div class="takeaways"><h2>Key takeaways</h2><ul>{tk}</ul></div>
+<div class="takeaways"><p class="kt">Key takeaways</p><ul>{tk}</ul></div>
 {body}
 <h2 class="relh">Related guides</h2><div class="gcards two">{relh}</div>
 <div class="pn">{pn}</div>
@@ -632,6 +680,7 @@ def guide_page(i, g_):
 <aside class="side"><details class="toc"><summary>On this page</summary><ol>{toc}</ol></details>
 <div class="sidecta"><h3>Interested in {NAME}?</h3><p>Get the current price list, cost sheet and floor plans from the sales team.</p>
 <a class="btn btn-gold" href="/#contact">Get price &amp; brochure</a><a class="btn btn-outline-light" href="{TEL}" data-config-phone>Call Now</a></div></aside></div>
+</main>
 <button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div id="toast" role="status"></div>
 {footer(True)}
 <script defer src="/js/config.js?v={VER}"></script><script defer src="/js/blog.js?v={VER}"></script>
@@ -653,14 +702,15 @@ def listing(path, title, desc, h1, dek, items, filt=False, crumb_name="Guides", 
     page = f"""<body class="blog">
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
+<main id="main">
 <section class="bhero">{img("/images/gallery/amenity-podium-landscape.webp", A("podium landscape (artist's impression)"), "", "100vw", eager=True)}
 <div class="container">{crumbs_html}<h1>{h1}</h1><p class="dek">{dek}</p>{search}</div></section>
-<main class="container listing" id="main">
+<div class="container listing">
 {chips}
 <div class="gcards">{"".join(gcard(x, "h2") for x in items)}</div>
 <div class="empty">No guides match your search. Try a different word.</div>
 <div class="band"><div><h2>Interested in {NAME}?</h2><p>Get the current price list, cost sheet and floor plans.</p></div><div class="acts"><a class="btn btn-gold" href="/#contact">Get price &amp; brochure</a><a class="btn btn-outline-light" href="{TEL}" data-config-phone>Call Now</a></div></div>
-</main><button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div id="toast" role="status"></div>
+</div></main><button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div id="toast" role="status"></div>
 {footer(True)}
 <script defer src="/js/config.js?v={VER}"></script><script defer src="/js/blog.js?v={VER}"></script>
 </body></html>"""
@@ -675,10 +725,11 @@ def sitemap_html():
     page = f"""<body class="blog">
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
+<main id="main">
 <section class="bhero"><div class="container"><p class="crumbs"><a href="/">Home</a> &rsaquo; Site map</p><h1>Site map: {BRAND}</h1><p class="dek">Every page on this website, in one place.</p></div></section>
-<main class="container listing" id="main"><div class="post-body">
+<div class="container listing"><div class="post-body">
 <h2>Main pages</h2><ul><li><a href="/">{BRAND}, home</a></li><li><a href="/blog/">All guides</a></li><li><a href="/blog/gateway-to-europe/">Project pages</a></li><li><a href="/blog/locality/">Locality guides</a></li><li><a href="/blog/buying-guides/">Buying guides</a></li></ul>
-{sec}</div></main>
+{sec}</div></div></main>
 <button id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div id="toast" role="status"></div>
 {footer(True)}
 <script defer src="/js/blog.js?v={VER}"></script>
@@ -692,7 +743,7 @@ def utility_pages():
                                      ("/404.html", "404.html", f"Page Not Found | {NAME} Charholi", "The page you are looking for could not be found.", "Page not found", "This page does not exist or has moved.")):
         hh = head(t, d, path, ld, robots="noindex, nofollow" if "thank" in path else "noindex, follow", blog=True)
         w(fn, hh + f"""<body class="blog"><div id="rp" aria-hidden="true"></div>{header(True)}
-<section class="bhero"><div class="container"><h1>{h1}</h1><p class="dek">{dek}</p><p><a class="btn btn-gold" href="/">Back to the home page</a> <a class="btn btn-outline-light" href="/blog/">Browse guides</a></p></div></section>
+<main id="main"><section class="bhero"><div class="container"><h1>{h1}</h1><p class="dek">{dek}</p><p><a class="btn btn-gold" href="/">Back to the home page</a> <a class="btn btn-outline-light" href="/blog/">Browse guides</a></p></div></section></main>
 {footer(True)}<script defer src="/js/blog.js?v={VER}"></script></body></html>""")
 
 

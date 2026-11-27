@@ -7,7 +7,7 @@ NAME = "Gateway to Europe"
 BRAND = "Gateway to Europe Charholi"
 SHORT = "Gateway to Europe, Charholi"
 DEV = "Jhamtani Group"
-VER = "20261127n"
+VER = "20261128b"
 TODAY = "2026-11-27"
 MAPQ = "Pathare+Chowk,+Charholi,+Pune"
 MAPLINK = "https://www.google.com/maps/search/?api=1&query=Pathare+Chowk+Charholi+Pune"
@@ -422,6 +422,22 @@ g("newly-launched-flat-buying-checklist", "buying",
 <h2 id="compare">Comparing with other projects</h2>
 <p>Compare homes on carpet area, total payable, the promoter's delivery record and the stage of approvals. A lower price with a weaker track record or a later completion date may cost more in the long run. For the home sizes at Gateway to Europe, see <a href="/blog/buying-guides/2-bhk-vs-3-bhk-in-charholi/">2 BHK vs 3 BHK in Charholi</a>.</p>
 """ + CTA)
+
+g("2-bhk-flats-in-charholi-pune", "project",
+  "2 BHK Flats in Charholi, Pune: Sizes and Prices",
+  "2 BHK flats at Gateway to Europe, Charholi: 566 and 715 sq ft carpet, all-inclusive from ₹61 lakh, floor plans, who they suit and how to compare.",
+  ["Two 2 BHK layouts: 566 sq ft (₹61 lakh) and 715 sq ft (₹76 lakh), all-inclusive.",
+   "Terms and conditions apply and prices are subject to change.",
+   "Compare carpet area and total payable, not just the headline price."],
+  "@@SIZE2@@")
+
+g("3-bhk-flats-in-charholi-pune", "project",
+  "3 BHK Flats in Charholi, Pune: Sizes and Prices",
+  "3 BHK flats at Gateway to Europe, Charholi: 892, 1,003 and 1,098 sq ft carpet, all-inclusive from ₹95 lakh, floor plans and how to compare.",
+  ["Three 3 BHK layouts: 892 sq ft (₹95 lakh), 1,003 sq ft (₹1.07 crore) and 1,098 sq ft (₹1.17 crore).",
+   "The larger plans are two-sided open flats with a walk-in wardrobe.",
+   "Terms and conditions apply and prices are subject to change."],
+  "@@SIZE3@@")
 
 
 CATS = {
