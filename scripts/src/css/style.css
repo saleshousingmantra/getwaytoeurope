@@ -704,5 +704,3 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 .gl-foot small { color: #5d6e6a; }
 .dd-btn.ph .v, .dd-btn .v i { color: #5d6e6a; }
 :root { --dd-muted: #5d6e6a; }
-/* Render below-the-fold sections lazily */
-#amenities, #location, #rera, #guides, #faq { content-visibility: auto; contain-intrinsic-size: auto 800px; }

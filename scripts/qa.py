@@ -33,6 +33,10 @@ for f in sorted(files):
     for sc in s.find_all('script',{'type':'application/ld+json'}):
         try:json.loads(sc.string)
         except Exception as e:bad.append((rel,'jsonld',str(e)))
+    raw=open(f,encoding='utf8').read()
+    for tag in ('div','section','main','article','aside','table','ul','ol','details','nav','header','footer','figure'):
+        o=len(re.findall(r'<'+tag+r'[\s>]',raw));c=raw.count('</'+tag+'>')
+        if o!=c:bad.append((rel,'unbalanced <'+tag+'>',f'{o} open / {c} close'))
     rob=s.find('meta',{'name':'robots'})['content']
     if rel in('/thank-you/index.html','/404.html','/sitemap/index.html') and 'noindex' not in rob:bad.append((rel,'should be noindex'))
     if rel not in('/thank-you/index.html','/404.html','/sitemap/index.html') and 'noindex' in rob:bad.append((rel,'unexpected noindex'))

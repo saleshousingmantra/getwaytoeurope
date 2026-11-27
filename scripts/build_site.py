@@ -13,10 +13,20 @@ PHONE = "7250159172"
 TEL = "tel:+91" + PHONE
 
 
+def slim(text):
+    """Drop unused sprite icons and indentation (HTML here has no <pre> or <textarea>)."""
+    used = set(re.findall(r'href="#(i-[a-z0-9-]+)"', text))
+    def keep(m):
+        return m.group(0) if m.group(1) in used else ""
+    text = re.sub(r'<symbol id="(i-[a-z0-9-]+)".*?</symbol>\s*', keep, text, flags=re.S)
+    text = re.sub(r"\n[ \t]+", "\n", text)
+    return re.sub(r"\n{2,}", "\n", text)
+
+
 def w(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, "w", encoding="utf-8").write(text)
+    open(full, "w", encoding="utf-8").write(slim(text) if path.endswith(".html") else text)
 
 
 _dim = {}
@@ -63,7 +73,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
     og_alt = f"{SHORT}: European-inspired homes by {DEV}"
     assert len(title) <= 60, (len(title), title)
     assert len(desc) <= 160, (len(desc), desc)
-    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, indent=2)}</script>' for j in jsonld)
+    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False, separators=(",", ":"))}</script>' for j in jsonld)
     cssfile = "blog" if blog else "style"
     return f"""<!DOCTYPE html>
 <html lang="en-IN">
@@ -615,7 +625,7 @@ def body_size(kind):
     return f"""
 <h2 id="overview">{head_} homes at a glance</h2>
 <p>{intro}</p>
-<div class="tw" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="compare"><thead><tr><th>Type</th><th>Carpet area</th><th>All-inclusive price*</th><th>Approx. per sq ft of carpet</th></tr></thead><tbody>{trs}</tbody></table></div>
+<table class="tbl"><thead><tr><th>Type</th><th>Carpet area</th><th>All-inclusive price*</th><th>Approx. per sq ft of carpet</th></tr></thead><tbody>{trs}</tbody></table>
 <p class="note">*Prices as given in the developer's brochure; terms and conditions apply and prices are subject to change. The per sq ft figure is our own arithmetic on the listed price and carpet area, rounded, and is meant only for comparison.</p>
 <h2 id="plans">Floor plans</h2>
 <div class="gfigs">{figs}</div>
