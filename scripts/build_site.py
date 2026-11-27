@@ -295,6 +295,10 @@ def home():
     glc = "".join(f'<li class="gl-card"><a href="{guide_path(x)}"><span class="gl-im">{img(GUIDE_IMG[x["slug"]], A(GUIDE_ALT[x["slug"]]), sizes="(min-width: 1024px) 33vw, (min-width: 768px) 45vw, 78vw")}<em>{CAT_LABEL[x["cat"]]}</em></span>'
                   f'<span class="gl-tx"><strong>{E(x["title"])}</strong><span>{E(x["desc"])}</span><span class="gl-foot"><small>{read_min(x)} min read</small><b>Read guide {ic("arrow")}</b></span></span></a></li>' for x in gl)
     quick = "".join(f'<a href="{guide_path(x)}">{n}</a>' for n, x in [("Price list", GUIDES[0]), ("Floor plans", GUIDES[1]), ("RERA details", GUIDES[2]), ("Amenities", GUIDES[3]), ("Overview", GUIDES[4])])
+    banners = [("gateway-to-europe-banner-european-homes", "banner: European-inspired homes in Charholi, 10 acres, 8 towers, 50+ amenities " + art),
+               ("gateway-to-europe-banner-price-from", "banner: 2 and 3 BHK homes from ₹61 Lakh, 566 to 1,098 sq ft carpet area " + art),
+               ("gateway-to-europe-banner-the-club", "banner: The Club, four levels of living " + art)]
+    ad_row = "".join(f'<li><button type="button" class="ad-b" data-open-modal aria-label="Enquire about {NAME}: {E(d.split(":")[1].strip().split(" (")[0], True)}">{img("/images/brand/" + f + ".webp", A(d), sizes="(min-width: 1024px) 320px, 80vw")}</button></li>' for f, d in banners)
     hero_alt = A("podium landscape with lawns, a pool deck and towers " + art)
     mp_alt = A("master plan showing Towers A to H, the podium and amenity zones")
 
@@ -332,6 +336,11 @@ def home():
   <li>{ic("pin")}<span><small>Location</small>Charholi, Pune</span></li>
   <li class="hl-cell">{ic("calendar")}<span><small>Status</small>Newly Launched</span></li>
 </ul></div>
+
+<section class="section tight dev-ad" id="developer-ad" aria-label="Developer advertisement"><div class="container">
+  <figure class="ad rv">{img("/images/brand/jhamtani-legacy-advertisement.webp", A("Jhamtani Group advertisement: Some inherit legacy, we created our own. Jhamtani, the name is a promise."), sizes="(min-width: 1024px) 980px, 94vw")}<figcaption>Jhamtani Group, developer of {NAME}. Advertisement.</figcaption></figure>
+  <ul class="ad-row rv" aria-label="{NAME} banners">{ad_row}</ul>
+</div></section>
 
 <section class="section tight" id="highlights" aria-labelledby="hlTitle"><div class="container">
   <h2 id="hlTitle" class="title-line rv"><span>Key <span class="hl">Highlights</span></span></h2>
