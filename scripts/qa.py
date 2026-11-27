@@ -57,7 +57,7 @@ for sc in h.find_all('script',{'type':'application/ld+json'}):
 # sitemap
 sm=re.findall(r'<loc>(.*?)</loc>',open(ROOT+'/sitemap.xml').read())
 for u in sm:
-    if not exists(u.replace('https://gatewaytoeurope.com','')):bad.append(('sitemap','missing',u))
+    if not exists(u.replace('https://getwaytoeurope.com','')):bad.append(('sitemap','missing',u))
 idx=[f[len(ROOT):] for f in files if not any(x in f for x in('thank-you','404','sitemap/index'))]
 print('pages',len(files),'indexable',len(idx),'sitemap urls',len(sm))
 words={}

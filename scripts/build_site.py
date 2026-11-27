@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Builds every page of gatewaytoeurope.com from scripts/content.py, using the United Athila layout and styles.
+"""Builds every page of getwaytoeurope.com from scripts/content.py, using the United Athila layout and styles.
 Run:  python3 scripts/build_site.py"""
 import json, os, re, html
 from PIL import Image
@@ -763,7 +763,7 @@ def static_files():
     w("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     w("manifest.webmanifest", json.dumps({"name": SHORT, "short_name": NAME, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0d4a42",
                                           "icons": [{"src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=2))
-    w(".htaccess", open(os.path.join(ROOT, "scripts", "htaccess.tpl")).read().replace("@@HOST@@", "gatewaytoeurope.com"))
+    w(".htaccess", open(os.path.join(ROOT, "scripts", "htaccess.tpl")).read().replace("@@HOST@@", "getwaytoeurope.com"))
     return len(urls)
 
 

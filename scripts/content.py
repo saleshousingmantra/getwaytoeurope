@@ -2,12 +2,12 @@
 """All facts and long-form copy for Gateway to Europe, Charholi.
 Facts come only from the developer brochure and the sales write-up. Anything unknown is a TODO (see README)."""
 
-DOMAIN = "https://gatewaytoeurope.com"
+DOMAIN = "https://getwaytoeurope.com"
 NAME = "Gateway to Europe"
 BRAND = "Gateway to Europe Charholi"
 SHORT = "Gateway to Europe, Charholi"
 DEV = "Jhamtani Group"
-VER = "20261128d"
+VER = "20261128e"
 TODAY = "2026-11-27"
 MAPQ = "Pathare+Chowk,+Charholi,+Pune"
 MAPLINK = "https://www.google.com/maps/search/?api=1&query=Pathare+Chowk+Charholi+Pune"

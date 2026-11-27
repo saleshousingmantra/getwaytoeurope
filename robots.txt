@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gatewaytoeurope.com/sitemap.xml
+Sitemap: https://getwaytoeurope.com/sitemap.xml

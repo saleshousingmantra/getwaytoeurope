@@ -1,4 +1,4 @@
-# Gateway to Europe, Charholi (https://gatewaytoeurope.com)
+# Gateway to Europe, Charholi (https://getwaytoeurope.com)
 
 Static HTML/CSS/JS site, styled to match United Athila (green and gold, Montserrat and Inter, same section layout and guide pages). Every page is generated from `scripts/content.py` (facts and copy) and `scripts/build_site.py` (layout):
 
@@ -30,7 +30,7 @@ After any change to CSS or JS, bump `VER` in `scripts/content.py` and rebuild, s
 | Permission to use the brochure renders publicly; all are labelled artist's impression | confirm with developer |
 
 ## Deploy (Hostinger static hosting)
-1. Add the website for gatewaytoeurope.com in Hostinger and confirm DNS and SSL.
+1. Add the website for getwaytoeurope.com in Hostinger and confirm DNS and SSL.
 2. Deploy by Git (connect the repo, branch `main`) or upload a zip of the site without `.git`, `scripts/` and `*.md`.
 3. Check `/`, `/blog/`, `/sitemap.xml`, `/favicon.ico` return 200.
 4. Search Console: add the Domain property (DNS TXT), submit `sitemap.xml`, request indexing for the home page and the five project pages.

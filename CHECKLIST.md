@@ -78,7 +78,7 @@ How to read it: each row is something the two live sites do well, or something a
 | Item | Who |
 |---|---|
 | RERA number, address and pincode, possession date | You or the developer |
-| Hosting: add gatewaytoeurope.com in Hostinger, deploy, confirm DNS and SSL | You (domain) and me (deploy) |
+| Hosting: add getwaytoeurope.com in Hostinger, deploy, confirm DNS and SSL | You (domain) and me (deploy) |
 | Search Console Domain property, sitemap submission, request indexing | You |
 | Google Business Profile, developer-site link, portal listings, YouTube and social profiles | You |
 | Permission to use the brochure renders publicly | Developer |
