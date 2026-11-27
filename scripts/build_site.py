@@ -93,7 +93,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
 <meta name="geo.placename" content="Charholi, Pune, Maharashtra">
 <meta property="og:type" content="{type_}">
 <meta property="og:locale" content="en_IN">
-<meta property="og:site_name" content="{SHORT}">
+<meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{E(title, True)}">
 <meta property="og:description" content="{E(desc, True)}">
 <meta property="og:url" content="{url}">
@@ -243,7 +243,7 @@ def home():
              "floorSize": {"@type": "QuantitativeValue", "minValue": int(c["sizes"][0].replace(",", "")), "maxValue": int(c["sizes"][-1].replace(",", "")), "unitCode": "FTK", "unitText": "sq ft (carpet area)"}} for c in CONFIGS]
     ld = [{"@context": "https://schema.org", "@graph": [
         org(),
-        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": SHORT, "alternateName": ["Gateway to Europe", "Getway to Europe"], "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}},
+        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": NAME, "alternateName": [SHORT, "Getway to Europe"], "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}},
         {"@type": ["WebPage", "RealEstateListing"], "@id": DOMAIN + "/#webpage", "url": DOMAIN + "/", "name": title, "isPartOf": {"@id": DOMAIN + "/#website"}, "about": {"@id": proj},
          "primaryImageOfPage": {"@id": DOMAIN + "/#img-hero"}, "inLanguage": "en-IN", "datePosted": TODAY},
         {"@type": ["ApartmentComplex", "Residence"], "@id": proj, "name": SHORT, "alternateName": [NAME, "Getway to Europe", "Getway to Europe Charholi", "Gateway to Europe Pune", "Getway to Europe Pune", "Gateway to Europe Pathare Chowk"],
