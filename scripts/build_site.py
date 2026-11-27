@@ -124,7 +124,7 @@ def head(title, desc, path, jsonld, robots="index, follow, max-image-preview:lar
 
 ORG_ID = DOMAIN + "/#organization"
 def org():
-    return {"@type": ["RealEstateAgent", "Organization"], "@id": ORG_ID, "name": f"{NAME} by {DEV}", "url": DOMAIN + "/",
+    return {"@type": ["RealEstateAgent", "Organization"], "@id": ORG_ID, "name": f"{NAME} by {DEV}", "alternateName": ["Getway to Europe by Jhamtani Group"], "url": DOMAIN + "/",
             "logo": DOMAIN + "/images/icon-512.png", "image": OG, "priceRange": "₹61 Lakh - ₹1.17 Cr",
             "address": {"@type": "PostalAddress", "streetAddress": "Pathare Chowk, Charholi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
             "areaServed": {"@type": "City", "name": "Pune"},
@@ -189,6 +189,7 @@ def footer(blog=False):
     return f"""<footer class="site-footer"><div class="container footer-inner">
 {brand("footer-brand")}
 <p class="footer-tag">by {DEV}</p>
+<p class="footer-tag">Also searched as Getway to Europe</p>
 <p class="footer-loc">{ic("pin")}Pathare Chowk, Charholi, Pune</p>
 <span class="footer-rule" aria-hidden="true"></span>
 <nav class="footer-links" aria-label="Footer">{links}</nav>
@@ -235,7 +236,7 @@ def home():
     hero = "/images/gallery/amenity-podium-landscape.webp"
     pre = f'<link rel="preload" as="image" href="/images/gallery/amenity-podium-landscape-800.webp" imagesrcset="/images/gallery/amenity-podium-landscape-480.webp 480w, /images/gallery/amenity-podium-landscape-800.webp 800w, {hero} 1600w" imagesizes="100vw" fetchpriority="high" type="image/webp">\n'
     title = f"{BRAND} | 2 & 3 BHK from ₹61 Lakh"
-    desc = "Gateway to Europe by Jhamtani Group, Charholi, Pune: 2 & 3 BHK flats from ₹61 Lakh, 566–1,098 sq ft carpet, 8 towers, 50+ amenities."
+    desc = "Gateway to Europe (Getway to Europe) by Jhamtani Group, Charholi, Pune: 2 & 3 BHK flats from ₹61 Lakh, 566–1,098 sq ft carpet, 50+ amenities."
     faq_ld = {"@type": "FAQPage", "@id": DOMAIN + "/#faq", "mainEntity": [{"@type": "Question", "name": f[0], "acceptedAnswer": {"@type": "Answer", "text": f[1] + (" " + f[3] if len(f) > 2 else "")}} for f in FAQ]}
     proj = DOMAIN + "/#residence"
     amen = ["Swimming pool", "Clubhouse", "Mini theatre", "Sports courts", "Pet park", "Children's play area", "Senior zone", "Crèche", "Open theatre", "Gymnasium"]
@@ -243,15 +244,15 @@ def home():
              "floorSize": {"@type": "QuantitativeValue", "minValue": int(c["sizes"][0].replace(",", "")), "maxValue": int(c["sizes"][-1].replace(",", "")), "unitCode": "FTK", "unitText": "sq ft (carpet area)"}} for c in CONFIGS]
     ld = [{"@context": "https://schema.org", "@graph": [
         org(),
-        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": SHORT, "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}},
+        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": SHORT, "alternateName": ["Gateway to Europe", "Getway to Europe"], "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}},
         {"@type": ["WebPage", "RealEstateListing"], "@id": DOMAIN + "/#webpage", "url": DOMAIN + "/", "name": title, "isPartOf": {"@id": DOMAIN + "/#website"}, "about": {"@id": proj},
          "primaryImageOfPage": {"@id": DOMAIN + "/#img-hero"}, "inLanguage": "en-IN", "datePosted": TODAY},
-        {"@type": ["ApartmentComplex", "Residence"], "@id": proj, "name": SHORT, "alternateName": [NAME, "Gateway to Europe Pune", "Gateway to Europe Pathare Chowk"],
+        {"@type": ["ApartmentComplex", "Residence"], "@id": proj, "name": SHORT, "alternateName": [NAME, "Getway to Europe", "Getway to Europe Charholi", "Gateway to Europe Pune", "Getway to Europe Pune", "Gateway to Europe Pathare Chowk"],
          "description": f"{NAME} by {DEV}: a European-inspired residential project on a 10-acre land parcel at Pathare Chowk, Charholi, Pune, with 8 residential towers, 2 and 3 BHK homes and 50+ lifestyle amenities.",
          "url": DOMAIN + "/", "image": [OG, DOMAIN + hero, DOMAIN + "/images/plans/master-plan-site-layout.webp"],
          "address": {"@type": "PostalAddress", "streetAddress": "Pathare Chowk, Charholi", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"},
          "hasMap": MAPLINK, "containedInPlace": {"@type": "Place", "name": "Charholi, Pune"}, "tourBookingPage": DOMAIN + "/#contact",
-         "keywords": "Gateway to Europe Charholi, Gateway to Europe Pune, flats in Charholi, 2 BHK Charholi, 3 BHK Charholi, Jhamtani Group Charholi, flats near Pride World City Pune",
+         "keywords": "Gateway to Europe Charholi, Getway to Europe Charholi, Gateway to Europe Pune, flats in Charholi, 2 BHK Charholi, 3 BHK Charholi, Jhamtani Group Charholi, flats near Pride World City Pune",
          "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in amen],
          "containsPlace": [{"@id": a["@id"]} for a in apts], "brand": {"@type": "Brand", "name": NAME}},
         *apts,
@@ -357,7 +358,7 @@ def home():
   <h2 id="overviewTitle" class="section-title rv">{NAME} <span class="hl">Project Overview</span></h2>
   <div class="overview rv">
     <div class="ov-text">
-      <p>{NAME} is a European-inspired residential community by <strong>{DEV}</strong> at <strong>Pathare Chowk, Charholi, Pune</strong>, on a 10-acre land parcel with 8 residential towers, 2.6 acres of green space and more than 15,000 sq ft of enclosed amenities.</p>
+      <p>{NAME}, also written Getway to Europe, is a European-inspired residential community by <strong>{DEV}</strong> at <strong>Pathare Chowk, Charholi, Pune</strong>, on a 10-acre land parcel with 8 residential towers, 2.6 acres of green space and more than 15,000 sq ft of enclosed amenities.</p>
       <p>The landscape borrows the spirit of Europe's gardens, windmills, bridges and meandering paths, reimagined as a contemporary, inclusive green space. Read the full <a href="/blog/gateway-to-europe/gateway-to-europe-pune-overview/">project overview</a>.</p>
     </div>
     <button type="button" class="ov-media zoom" data-zoom="/images/plans/master-plan-site-layout.webp" data-alt="{E(mp_alt, True)}" aria-label="Enlarge master plan">
@@ -569,7 +570,7 @@ def body_over():
 <h2 id="snapshot">Project snapshot</h2>
 <table class="tbl kv"><tbody>{t}</tbody></table>
 <h2 id="idea">The European idea</h2>
-<p>The developer describes Gateway to Europe as a European-inspired lifestyle community coming to Charholi, a landscape that borrows the spirit of Europe's gardens, windmills, bridges and meandering paths and reimagines them as a contemporary, inclusive green space. In the renders you will see canal-house inspired facades, a windmill motif on the play area, bridges over play surfaces, chess plazas and fountains.</p>
+<p>The project is called Gateway to Europe, and many buyers search for it as Getway to Europe. Both spellings refer to the same project by Jhamtani Group at Pathare Chowk, Charholi. The developer describes Gateway to Europe as a European-inspired lifestyle community coming to Charholi, a landscape that borrows the spirit of Europe's gardens, windmills, bridges and meandering paths and reimagines them as a contemporary, inclusive green space. In the renders you will see canal-house inspired facades, a windmill motif on the play area, bridges over play surfaces, chess plazas and fountains.</p>
 {img("/images/gallery/amenity-podium-landscape.webp", A("podium landscape with lawns and a pool deck (artist's impression)"), "gimg", "(min-width:900px) 700px, 100vw")}
 <h2 id="plan">How the site is organised</h2>
 <p>Eight towers, A to H, sit around a landscaped podium. A central plaza and clubhouse separate the two rows of towers. The master plan also marks a pool zone and commercial zones. The brochure adds that sunken courtyards let natural light into the underground parking.</p>
