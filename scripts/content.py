@@ -7,7 +7,7 @@ NAME = "Gateway to Europe"
 BRAND = "Gateway to Europe Charholi"
 SHORT = "Gateway to Europe, Charholi"
 DEV = "Jhamtani Group"
-VER = "20261128f"
+VER = "20261128g"
 TODAY = "2026-11-27"
 MAPQ = "Pathare+Chowk,+Charholi,+Pune"
 MAPLINK = "https://www.google.com/maps/search/?api=1&query=Pathare+Chowk+Charholi+Pune"
@@ -23,8 +23,6 @@ FAQ = [
     ("Where is Gateway to Europe located?",
      "Gateway to Europe is at Pathare Chowk, Charholi, Pune, near Pride World City, with quick access to the proposed Pune Ring Road.",
      "/blog/locality/living-in-charholi-pune/", "Read about living in Charholi."),
-    ("Is it Gateway to Europe or Getway to Europe?",
-     "The project is named Gateway to Europe. Many people search for it as Getway to Europe, and this website is at getwaytoeurope.com, so both spellings lead to the same project and the same sales team."),
     ("Who is the developer of Gateway to Europe?",
      "The developer is Jhamtani Group."),
     ("What home sizes are available at Gateway to Europe?",
