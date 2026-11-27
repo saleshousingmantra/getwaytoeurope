@@ -715,3 +715,4 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(16px); }
 .ad-b:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .ad-b img { width: 100%; height: auto; display: block; }
 @media (max-width: 767px) { .ad-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; } .ad-row::-webkit-scrollbar { display: none; } .ad-row li { scroll-snap-align: center; } }
+.hero .form-card .hl, .modal-box .hl { color: var(--gold-text); }

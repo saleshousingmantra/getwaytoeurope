@@ -53,7 +53,7 @@ How to read it: each row is something the two live sites do well, or something a
 | Call and WhatsApp buttons, phone not printed | Yes | Yes | Yes | Match |
 | Sticky mobile bar and floating WhatsApp | Yes | Yes | Yes | Match |
 | Popup opens only after a click | Yes | Yes | Yes | Match |
-| Relationship manager name shown | Yes | Yes | Blank by your choice | Match |
+| Relationship manager name shown | Yes | Yes | Yes (Manik Monga) | Match |
 
 ## 5. Speed and layout (phone, slow 4G, 4x slower CPU, local test server)
 | Check | United Athila | Serenia | Gateway to Europe | Result |

@@ -23,7 +23,7 @@ After any change to CSS or JS, bump `VER` in `scripts/content.py` and rebuild, s
 | Full cost sheet (stamp duty, registration, GST) and launch offers | The all-inclusive prices in `PRICES` and `CONFIGS` come from the brochure (terms and conditions apply); extend the price-list guide when the cost sheet arrives |
 | Possession date | FAQ |
 | Street address, pincode, map coordinates | `org()` and `home()` in `build_site.py` |
-| Manager name and email | `js/config.js` |
+| Manager email (name Manik Monga and phone are set) | `scripts/src/js/config.js` |
 | Developer website and social profiles | add `sameAs` in `org()` |
 | 3 BHK largest plan is labelled 1,099 sq ft in the brochure drawing and 1,098 in the price table and sales write-up; the site says 1,098 | confirm with developer |
 | 2 BHK second size is 714 in the price table and 715 in the write-up; the site says 715 | confirm with developer |

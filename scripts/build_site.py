@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
 OG = DOMAIN + "/images/og-image.jpg"
 SPRITE = open(os.path.join(ROOT, "scripts", "sprite.html"), encoding="utf8").read()
-PHONE = "7250159172"
+PHONE = "7264011256"
 TEL = "tel:+91" + PHONE
 
 
@@ -161,7 +161,8 @@ def interest_select(sid):
 
 def form(p, form_id, button, title=None, consent="By submitting you agree to be contacted."):
     t = f'<p class="ct" id="{p}FormTitle">{title}</p>' if title else ""
-    meta = f'<div class="form-meta"><span>{ic("building")}<span><small>Project</small><b data-config-text="PROJECT_NAME">{SHORT}</b></span></span></div>'
+    meta = (f'<div class="form-meta"><span>{ic("building")}<span><small>Project</small><b data-config-text="PROJECT_NAME">{SHORT}</b></span></span>'
+            f'<span>{ic("user")}<span><small>Relationship Manager</small><b data-config-text="DEFAULT_MANAGER_NAME">Manik Monga</b></span></span></div>')
     fields = ""
     for nm, lab, extra in (("name", "Full name", 'type="text" autocomplete="name" required minlength="3" placeholder="Your full name"'),
                            ("phone", "Mobile number", 'type="tel" inputmode="numeric" autocomplete="tel" required maxlength="10" placeholder="10-digit mobile"'),
