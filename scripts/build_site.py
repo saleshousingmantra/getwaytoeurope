@@ -47,7 +47,7 @@ def img(src, alt, cls="", sizes="100vw", eager=False, extra=""):
 
 
 def A(desc):
-    return f"{SHORT}: {desc}"
+    return f"{SHORT}: {desc}".strip()
 
 
 def ic(n, cls="ic"):
@@ -258,12 +258,12 @@ def home():
         *[{"@type": "Product", "@id": DOMAIN + "/#offer-" + c["type"].split()[0] + "-bhk", "name": f'{c["type"]} Apartment at {SHORT}', "description": f'{c["type"]} homes of {c["range"]} carpet area at {SHORT}.',
            "image": OG, "brand": {"@id": ORG_ID},
            "offers": {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": c["low"], "highPrice": c["high"], "offerCount": len(c["sizes"]), "seller": {"@id": ORG_ID}}} for c in CONFIGS],
-        {"@type": "ImageObject", "@id": DOMAIN + "/#img-hero", "contentUrl": DOMAIN + hero, "url": DOMAIN + hero, "caption": A("podium landscape (artist's impression)"), "width": 1600, "height": 842},
+        {"@type": "ImageObject", "@id": DOMAIN + "/#img-hero", "contentUrl": DOMAIN + hero, "url": DOMAIN + hero, "caption": A("podium landscape"), "width": 1600, "height": 842},
         {"@type": "ItemList", "name": f"{NAME} project pages", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g_["title"], "url": DOMAIN + guide_path(g_)} for i, g_ in enumerate([x for x in GUIDES if x["cat"] == "project"])]},
         crumbs([("Pune Real Estate", "/"), ("Charholi", "/"), (NAME, "/")]),
         faq_ld]}]
     h = head(title, desc, "/", ld, preload=pre)
-    art = "(artist's impression)"
+    art = ""
     chev = ic("chevron", "ic chev")
 
     cfg = "".join(f"""<button type="button" class="price-card rv" data-open-modal data-plan="{c["type"]}"><span class="pc-ic">{ic("bed")}</span>
@@ -482,16 +482,16 @@ GUIDE_IMG = {
 GUIDE_ALT = {
     "gateway-to-europe-price-list": "master plan of the project",
     "gateway-to-europe-floor-plans": "typical floor plan of Towers A and C",
-    "gateway-to-europe-rera-details": "The Club, the European-style clubhouse (artist's impression)",
-    "gateway-to-europe-amenities": "open theatre (artist's impression)",
-    "gateway-to-europe-pune-overview": "podium landscape (artist's impression)",
-    "living-in-charholi-pune": "bridge and play area (artist's impression)",
+    "gateway-to-europe-rera-details": "The Club, the European-style clubhouse",
+    "gateway-to-europe-amenities": "open theatre",
+    "gateway-to-europe-pune-overview": "podium landscape",
+    "living-in-charholi-pune": "bridge and play area",
     "charholi-connectivity-airport-ring-road-metro": "connectivity map of Charholi, Pune",
     "schools-and-colleges-near-charholi": "neighbourhood map with schools and colleges",
     "hospitals-and-shopping-near-charholi": "neighbourhood map with hospitals and retail",
     "2-bhk-vs-3-bhk-in-charholi": "3 BHK 1,003 sq ft floor plan",
-    "how-to-read-a-flat-cost-sheet": "pergola seating area (artist's impression)",
-    "newly-launched-flat-buying-checklist": "The Club, the European-style clubhouse (artist's impression)",
+    "how-to-read-a-flat-cost-sheet": "pergola seating area",
+    "newly-launched-flat-buying-checklist": "The Club, the European-style clubhouse",
     "2-bhk-flats-in-charholi-pune": "2 BHK, 566 sq ft carpet floor plan",
     "3-bhk-flats-in-charholi-pune": "3 BHK, 1,098 sq ft carpet floor plan",
 }
@@ -545,13 +545,13 @@ def body_amen():
     return f"""
 <h2 id="overview">Amenities at a glance</h2>
 <p>Gateway to Europe lists more than 50 lifestyle amenities, over 15,000 sq ft of enclosed amenity space and 2.6 acres of green space. The design draws on Europe's gardens, bridges, plazas and meandering paths. The brochure says the spaces are planned for every generation, so there are features for children, adults and seniors.</p>
-{img("/images/gallery/amenity-bridge-play-area.webp", A("bridge and play area (artist's impression)"), "gimg", "(min-width:900px) 700px, 100vw")}
+{img("/images/gallery/amenity-bridge-play-area.webp", A("bridge and play area"), "gimg", "(min-width:900px) 700px, 100vw")}
 <h2 id="outdoors">Outdoor and podium amenities</h2>
 {grp}
 <h2 id="club">The Club: four levels</h2>
 <p>The clubhouse, called The Club, spreads over four levels. This is what each level lists in the brochure.</p>
 <table class="tbl"><thead><tr><th>Level</th><th>What is on it</th></tr></thead><tbody>{club}</tbody></table>
-{img("/images/gallery/clubhouse-exterior.webp", A("The Club, the European-style clubhouse (artist's impression)"), "gimg", "(min-width:900px) 700px, 100vw")}
+{img("/images/gallery/clubhouse-exterior.webp", A("The Club, the European-style clubhouse"), "gimg", "(min-width:900px) 700px, 100vw")}
 <h2 id="ages">Amenities by age group</h2>
 <ul>
 <li><strong>Children:</strong> the bridge and play area, the treehouse play zone, the children's play area, the kids' pool, the crèche and the play courts.</li>
@@ -579,7 +579,7 @@ def body_over():
 <table class="tbl kv"><tbody>{t}</tbody></table>
 <h2 id="idea">The European idea</h2>
 <p>The developer describes Gateway to Europe as a European-inspired lifestyle community coming to Charholi, a landscape that borrows the spirit of Europe's gardens, windmills, bridges and meandering paths and reimagines them as a contemporary, inclusive green space. In the renders you will see canal-house inspired facades, a windmill motif on the play area, bridges over play surfaces, chess plazas and fountains.</p>
-{img("/images/gallery/amenity-podium-landscape.webp", A("podium landscape with lawns and a pool deck (artist's impression)"), "gimg", "(min-width:900px) 700px, 100vw")}
+{img("/images/gallery/amenity-podium-landscape.webp", A("podium landscape with lawns and a pool deck"), "gimg", "(min-width:900px) 700px, 100vw")}
 <h2 id="plan">How the site is organised</h2>
 <p>Eight towers, A to H, sit around a landscaped podium. A central plaza and clubhouse separate the two rows of towers. The master plan also marks a pool zone and commercial zones. The brochure adds that sunken courtyards let natural light into the underground parking.</p>
 {img("/images/plans/master-plan-greyscale.webp", A("site layout showing the pool zone, club zones and commercial zones"), "gimg", "(min-width:900px) 700px, 100vw")}
@@ -722,7 +722,7 @@ def listing(path, title, desc, h1, dek, items, filt=False, crumb_name="Guides", 
 <div id="rp" aria-hidden="true"></div>
 {header(True)}
 <main id="main">
-<section class="bhero">{img("/images/gallery/amenity-podium-landscape.webp", A("podium landscape (artist's impression)"), "", "100vw", eager=True)}
+<section class="bhero">{img("/images/gallery/amenity-podium-landscape.webp", A("podium landscape"), "", "100vw", eager=True)}
 <div class="container">{crumbs_html}<h1>{h1}</h1><p class="dek">{dek}</p>{search}</div></section>
 <div class="container listing">
 {chips}
