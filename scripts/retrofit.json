@@ -54,5 +54,11 @@
   "partner_text": "This is the marketing website of an authorised channel partner for Gateway to Europe Charholi, a residential project by Jhamtani Group at Pathare Chowk, Charholi, Pune. It is not the developer's official website.",
   "independence": "Channel partners are typically paid by the developer, so treat this site as a sales channel and not as an independent review. We try to be useful and honest, and we say plainly when something is not confirmed.",
   "contact_id": "contact"
- }
+ },
+ "extra_footer": [
+  [
+   "Flat guides",
+   "flat-guides/"
+  ]
+ ]
 }

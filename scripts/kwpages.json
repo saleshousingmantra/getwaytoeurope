@@ -1,0 +1,91 @@
+{
+ "name": "Gateway to Europe",
+ "short": "Gateway to Europe Charholi",
+ "developer": "Jhamtani Group",
+ "loc": "Charholi",
+ "loc_slug": "charholi",
+ "city": "Pune",
+ "city_slug": "pune",
+ "loc_full": "Pathare Chowk, Charholi, Pune",
+ "slug_prefix": "gateway-to-europe",
+ "contact_id": "contact",
+ "price_basis": "from the developer's brochure (all-inclusive per size; terms and conditions apply)",
+ "rera_text": "The RERA number will be published on this site once the developer confirms it. Verify it on MahaRERA before paying any token.",
+ "locality_guide": "/blog/locality/living-in-charholi-pune/",
+ "about_loc": "Charholi sits on the north-east edge of Pune, close to Dhanori, Lohegaon and the Alandi road. Gateway to Europe is at Pathare Chowk, near Pride World City.",
+ "map_query": "Gateway to Europe Pathare Chowk Charholi Pune",
+ "landmarks": [
+  [
+   "Pride World City",
+   "Pride World City Charholi Pune"
+  ],
+  [
+   "Pathare Chowk",
+   "Pathare Chowk Charholi Pune"
+  ],
+  [
+   "GIIS Charholi",
+   "GIIS Charholi Pune"
+  ],
+  [
+   "Goodwill Square",
+   "Goodwill Square Charholi Pune"
+  ],
+  [
+   "Town Plaza",
+   "Town Plaza Charholi Pune"
+  ]
+ ],
+ "budgets": [
+  [
+   8000000,
+   "₹80 Lakh",
+   "80-lakh"
+  ],
+  [
+   12000000,
+   "₹1.2 Crore",
+   "1-2-crore"
+  ]
+ ],
+ "types": [
+  {
+   "label": "2 BHK",
+   "slug": "2-bhk",
+   "beds": 2,
+   "area": "566–715",
+   "a_lo": 566,
+   "a_hi": 715,
+   "p_lo": 6100000,
+   "p_hi": 7600000
+  },
+  {
+   "label": "3 BHK",
+   "slug": "3-bhk",
+   "beds": 3,
+   "area": "892–1,098",
+   "a_lo": 892,
+   "a_hi": 1098,
+   "p_lo": 9500000,
+   "p_hi": 11700000
+  }
+ ],
+ "locality_links": [
+  [
+   "Living in Charholi: a buyer's guide",
+   "/blog/locality/living-in-charholi-pune/"
+  ],
+  [
+   "Schools and colleges near Charholi",
+   "/blog/locality/schools-and-colleges-near-charholi/"
+  ],
+  [
+   "Hospitals and shopping near Charholi",
+   "/blog/locality/hospitals-and-shopping-near-charholi/"
+  ],
+  [
+   "Charholi connectivity: airport, ring road and metro",
+   "/blog/locality/charholi-connectivity-airport-ring-road-metro/"
+  ]
+ ]
+}
