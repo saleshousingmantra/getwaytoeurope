@@ -555,6 +555,8 @@ def main():
             write(p, h)
     sitemap_and_files(allp)
     htaccess()
+    import lengthen
+    lengthen.main()
     print(f"retrofit done: {len(allp)} pages, asset version {VER}")
 
 

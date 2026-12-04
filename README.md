@@ -45,3 +45,6 @@ TODO for the client: confirm the map pin (latitude/longitude) so `geo.position`,
 
 ## 2026-11-28 keyword pages
 Run `python3 scripts/kwpages.py .` then `python3 scripts/retrofit.py .` after `build_all.sh` (build_all runs retrofit; run kwpages before it if `scripts/kwpages.json` changes). `kwpages.py` writes 18 keyword pages (type x place, flats-in-place, budgets, EMI and total-cost calculators, brochure, possession, location, reviews, site visit, carpet-area and home-loan guides, and a `/flat-guides/` hub linked from the footer) from the facts in `scripts/kwpages.json`.
+
+## Guide depth (scripts/lengthen.py)
+`scripts/lengthen.py` adds fact-bound sections (wrapped in `<!--ext-->…<!--/ext-->`) to pages that were under 500 words, and `retrofit.py` runs it last so regenerated pages keep them. It is idempotent. Add text there, not by hand in the HTML. Never add a price, date, RERA number or review that is not already on the site.
